@@ -1,5 +1,6 @@
 import base64, datetime as dt, json, os, sys, urllib.parse, urllib.request
 from pathlib import Path
+from xml.etree import ElementTree
 from xml.sax.saxutils import escape
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -84,13 +85,76 @@ def render_calendar(calendar,today=TODAY):
     body+=txt(16,164,'Updated '+today.isoformat(),11,MUTED)+txt(884,164,'Less  ▪ ▪ ▪  More',11,MUTED,'end')
     card('github-activity.svg',178,body,900)
 
-def render_spotify(items):
-    body=txt(18,28,'SPOTIFY / RECENTLY PLAYED',15,ACC,weight='bold')
-    tracks=[i['track'] for i in items[:5] if i.get('track')]
-    for i,tr in enumerate(tracks):
-        y=55+i*40; body+=txt(18,y,short(tr['name'],65),14,FG,weight='bold')+txt(18,y+17,short(', '.join(a['name'] for a in tr['artists']),85),12,MUTED)
-    if not tracks: body+=txt(18,55,'No recent tracks returned.',13,MUTED)
-    card('spotify.svg',max(85,49+40*len(tracks)),body,760)
+def spotify_widget_tracks(user):
+    # Read the song titles and artists from the already-authorized public widget.
+    query = urllib.parse.urlencode({
+        'user': user, 'count': 5, 'unique': 1, 'width': 1000,
+        'art': 0, 'profile': 'off', 'time': 0, 'now_playing': 0,
+        'explicit': 0, 'duration': 0, 'album': 0,
+    })
+    url = 'https://spotify-recently-played.jeffreyca.workers.dev/svg?' + query
+    request = urllib.request.Request(url, headers={'User-Agent': 'chuly-profile', 'Accept': 'image/svg+xml'})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        root = ElementTree.fromstring(response.read())
+
+    svg_ns = '{http://www.w3.org/2000/svg}'
+    if root.tag != svg_ns + 'svg' or not root.get('aria-label', '').startswith('Last played on Spotify:'):
+        raise ValueError('Spotify widget did not return recent tracks')
+
+    texts = list(root.iter(svg_ns + 'text'))
+    tracks = []
+    for index, title in enumerate(texts):
+        if not title.get('class', '').endswith('-t'):
+            continue
+        # With timestamps and artwork disabled, the artist follows each track title.
+        if index + 1 == len(texts):
+            raise ValueError('Missing artist in Spotify widget')
+        artist = texts[index + 1]
+        name = ''.join(title.itertext()).strip()
+        artists = ''.join(artist.itertext()).strip()
+        if not name or not artists or artist.get('class', '').endswith('-t'):
+            raise ValueError('Unexpected Spotify widget track layout')
+        tracks.append((name, artists))
+    if not 1 <= len(tracks) <= 5:
+        raise ValueError('Unexpected Spotify widget track count')
+    return tracks
+
+def render_spotify(tracks):
+    body = f'<rect x="18" y="18" width="4" height="24" fill="{ACC}"/>'
+    body += '<g font-family="monospace">' + txt(36, 35, 'SPOTIFY / RECENTLY PLAYED', 20, ACC, weight='bold') + '</g>'
+    body += txt(738, 34, f'{len(tracks):02d} TRACKS', 12, MUTED, 'end')
+    body += f'<path d="M18 50H725L742 67" fill="none" stroke="{BORDER}" stroke-width="1.5"/>'
+    clip_height = max(50, 54 * len(tracks))
+    body += f'<defs><clipPath id="song-text"><rect x="65" y="60" width="665" height="{clip_height}"/></clipPath></defs>'
+    for i, (name, artists) in enumerate(tracks):
+        y = 83 + i * 54
+        body += f'<rect x="18" y="{y-21}" width="34" height="34" rx="2" fill="#202830" stroke="{BORDER}"/>'
+        body += '<g font-family="monospace">' + txt(35, y, f'{i+1:02d}', 14, ACC, 'middle', 'bold') + '</g>'
+        body += '<g clip-path="url(#song-text)">' + txt(65, y-2, short(name, 65), 16, FG, weight='bold') + txt(65, y+16, short(artists, 85), 13, MUTED) + '</g>'
+        if i < len(tracks) - 1:
+            body += f'<path d="M65 {y+25}H742" stroke="{BORDER}" stroke-width="1"/>'
+    if not tracks:
+        body += txt(18, 81, 'No recent tracks returned.', 13, MUTED)
+    card('spotify.svg', max(100, 67 + 54 * len(tracks)), body, 760)
+
+def update_spotify():
+    cid, secret, refresh = (os.environ.get(k) for k in ['SPOTIFY_CLIENT_ID', 'SPOTIFY_CLIENT_SECRET', 'SPOTIFY_REFRESH_TOKEN'])
+    widget_user = os.environ.get('SPOTIFY_WIDGET_USER')
+    if all((cid, secret, refresh)):
+        try:
+            auth = base64.b64encode(f'{cid}:{secret}'.encode()).decode()
+            access = api('https://accounts.spotify.com/api/token', data=urllib.parse.urlencode({'grant_type': 'refresh_token', 'refresh_token': refresh}).encode(), headers={'Authorization': 'Basic ' + auth, 'Content-Type': 'application/x-www-form-urlencoded'})['access_token']
+            items = api('https://api.spotify.com/v1/me/player/recently-played?limit=5', access)['items']
+            tracks = [(item['track']['name'], ', '.join(artist['name'] for artist in item['track']['artists']))
+                      for item in items[:5] if item.get('track')]
+            render_spotify(tracks)
+            return
+        except Exception as e:
+            if not widget_user:
+                raise
+            print('::warning::Spotify API: ' + type(e).__name__ + ' (using connected widget)')
+    if widget_user:
+        render_spotify(spotify_widget_tracks(widget_user))
 
 def init():
     for name,title in [('github-stats.svg','GitHub statistics'),('github-streak.svg','Contribution streak'),('github-projects.svg','Featured projects')]: pending(name,title,'Waiting for the first successful GitHub update.')
@@ -116,13 +180,10 @@ def main():
         if res.get('errors'): raise RuntimeError('GraphQL returned errors')
         render_calendar(res['data']['user']['contributionsCollection']['contributionCalendar'])
     except Exception as e: errors.append('Contribution API: '+type(e).__name__+' (check token access; see installation guide)')
-    cid,secret,refresh=(os.environ.get(k) for k in ['SPOTIFY_CLIENT_ID','SPOTIFY_CLIENT_SECRET','SPOTIFY_REFRESH_TOKEN'])
-    if all((cid,secret,refresh)):
-        try:
-            auth=base64.b64encode(f'{cid}:{secret}'.encode()).decode()
-            access=api('https://accounts.spotify.com/api/token',data=urllib.parse.urlencode({'grant_type':'refresh_token','refresh_token':refresh}).encode(),headers={'Authorization':'Basic '+auth,'Content-Type':'application/x-www-form-urlencoded'})['access_token']
-            render_spotify(api('https://api.spotify.com/v1/me/player/recently-played?limit=5',access)['items'])
-        except Exception as e: errors.append('Spotify API: '+type(e).__name__)
+    try:
+        update_spotify()
+    except Exception as e:
+        errors.append('Spotify: ' + type(e).__name__)
     for e in errors: print('::warning::'+e)
     if errors: return 1
     return 0

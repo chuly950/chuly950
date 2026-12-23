@@ -51,7 +51,7 @@ Hi! I'm **Chuly**, a student and developer from Bolivia. Passionate about backen
 
 <img src="./assets/section-04.png" width="100%" alt="04 / Radio" />
 
-<p align="center"><img src="https://spotify-recently-played.jeffreyca.workers.dev/svg?user=chulyfloo&amp;count=5&amp;unique=true&amp;width=760&amp;bg_color=10151e&amp;text_color=e6edf3&amp;artist_color=9ba6b2&amp;accent_color=dafa00&amp;logo_color=dafa00&amp;radius=5" width="85%" alt="Spotify recently played" /></p>
+<p align="center"><a href="https://open.spotify.com/user/chulyfloo"><img src="./assets/spotify.svg" width="85%" alt="Spotify recently played" /></a></p>
 
 <img src="./assets/section-05.png" width="100%" alt="05 / Retro terminal" />
 

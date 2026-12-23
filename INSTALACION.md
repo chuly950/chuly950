@@ -18,7 +18,9 @@ Si la consulta GraphQL de contribuciones falla con el token automático, crea un
 
 ## 4. Spotify (opcional)
 
-Puedes reemplazar la imagen `assets/spotify.svg` en el README por tu widget anterior, o configurar un cliente OAuth en Spotify Developer Dashboard. Autoriza tu propia cuenta con el scope `user-read-recently-played` y obtén el refresh token mediante el flujo Authorization Code con una URI de redirección registrada. Guarda `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` y `SPOTIFY_REFRESH_TOKEN` como secretos de Actions. No son variables públicas. El workflow actualizará tus cinco canciones recientes. Sin esas credenciales, la tarjeta indica que Spotify necesita conexión; no muestra canciones inventadas. Las reglas de acceso de Spotify dependen de la cuenta y de la aplicación.
+El workflow usa el widget público de Spotify de `chulyfloo` para actualizar diariamente las cinco canciones recientes en `assets/spotify.svg` con el diseño del perfil. Puedes cambiar `SPOTIFY_WIDGET_USER` en `.github/workflows/profile-stats.yml` si conectas otra cuenta. Si el widget deja de responder, se conserva la última tarjeta generada.
+
+También puedes configurar un cliente OAuth en Spotify Developer Dashboard. Autoriza tu propia cuenta con el scope `user-read-recently-played` y obtén el refresh token mediante el flujo Authorization Code con una URI de redirección registrada. Guarda `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` y `SPOTIFY_REFRESH_TOKEN` como secretos de Actions. El workflow utilizará primero esa conexión y recurrirá al widget público si falla.
 
 ## 5. Minijuego
 
