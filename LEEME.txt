@@ -1,0 +1,7 @@
+PARCHE PARA EL PERFIL EXISTENTE
+1. Conserva los archivos assets y docs existentes. Copia README.md, assets (combinar carpetas) y .github al repositorio.
+2. Comprueba que .github/workflows/profile-stats.yml y .github/scripts/update_profile.py existen en GitHub.
+3. En Settings > Actions > General, permite GitHub Actions y Read and write permissions si la configuración lo permite.
+4. En Actions > Update profile cards > Run workflow, ejecuta el flujo en la rama predeterminada.
+5. La primera ejecución sustituye los SVG de espera por datos reales. El flujo se ejecuta diariamente.
+Las contribuciones corresponden a lo visible para el token del workflow, no necesariamente a las privadas. La racha usa UTC y el calendario del último año. Los proyectos destacados se seleccionan por estrellas y fecha de actualización. No incluye tus URLs de Pac-Man ni Spotify. Conserva los demás enlaces de la versión anterior; verifica que chuly958 sea tu usuario exacto.

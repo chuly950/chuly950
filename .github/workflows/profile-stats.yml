@@ -1,0 +1,27 @@
+name: Update profile cards
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 5 * * *'
+permissions:
+  contents: write
+concurrency:
+  group: profile-cards
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate statistics from GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/update_profile.py
+      - name: Commit generated cards
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/github-stats.svg assets/github-streak.svg assets/github-projects.svg
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Update profile statistics'
+          git push

@@ -21,17 +21,13 @@ Hi! I'm **Chuly**, a student and developer from Bolivia. Passionate about backen
 
 <img src="./assets/section-01.png" width="100%" alt="01 / GitHub Stats" />
 
-<!-- External cards depend on their respective services. -->
+<!-- Local SVG cards updated by GitHub Actions. -->
 <table>
 <tr>
 <td width="61%" valign="top">
-  <img src="https://github-readme-stats.vercel.app/api?username=chuly958&amp;show_icons=true&amp;hide_border=false&amp;bg_color=10151E&amp;title_color=DAFA00&amp;text_color=E6EDF3&amp;icon_color=DAFA00&amp;border_color=343B3F" width="100%" alt="GitHub statistics" />
-  <img src="https://streak-stats.demolab.com/?user=chuly958&amp;background=10151E&amp;border=343B3F&amp;stroke=343B3F&amp;ring=DAFA00&amp;fire=DAFA00&amp;currStreakNum=E6EDF3&amp;sideNums=E6EDF3&amp;currStreakLabel=DAFA00&amp;sideLabels=8B949E&amp;dates=8B949E" width="100%" alt="Contribution streak" />
-  <h3>Featured projects</h3>
-  <p>Explore my public repositories and open-source work.</p>
-  <!-- Add real featured project cards here. Example (replace the repository name before uncommenting):
-  <a href="https://github.com/chuly958/REAL_REPOSITORY"><img src="https://github-readme-stats.vercel.app/api/pin/?username=chuly958&amp;repo=REAL_REPOSITORY&amp;bg_color=10151E&amp;title_color=DAFA00&amp;text_color=E6EDF3&amp;icon_color=DAFA00&amp;border_color=343B3F" width="100%" alt="Featured repository" /></a>
-  -->
+  <img src="./assets/github-stats.svg" width="100%" alt="GitHub statistics" />
+  <img src="./assets/github-streak.svg" width="100%" alt="Contribution streak" />
+  <img src="./assets/github-projects.svg" width="100%" alt="Featured projects" />
   <a href="https://github.com/chuly958?tab=repositories"><img src="./assets/link-repositories.png" height="30" alt="All repositories" /></a>
 </td>
 <td width="39%" valign="top">
