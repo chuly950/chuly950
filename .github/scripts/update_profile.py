@@ -1,4 +1,5 @@
-import base64, datetime as dt, json, os, sys, urllib.parse, urllib.request
+import base64, datetime as dt, json, math, os, sys, urllib.error, urllib.parse, urllib.request
+from collections import Counter
 from pathlib import Path
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
@@ -7,15 +8,27 @@ ROOT = Path(__file__).resolve().parents[2]
 ASSETS = ROOT / 'assets'
 BG, BORDER, ACC, FG, MUTED = '#10151e','#343b3f','#dafa00','#e6edf3','#9ba6b2'
 TODAY = dt.datetime.now(dt.timezone.utc).date()
+SOURCE_LANGUAGES = {
+    '.py': 'Python', '.java': 'Java', '.go': 'Go', '.rs': 'Rust',
+    '.js': 'JavaScript', '.jsx': 'JavaScript', '.ts': 'TypeScript', '.tsx': 'TypeScript',
+    '.html': 'HTML', '.htm': 'HTML', '.css': 'CSS', '.scss': 'SCSS', '.vue': 'Vue',
+    '.c': 'C', '.h': 'C', '.cpp': 'C++', '.cc': 'C++', '.hpp': 'C++',
+    '.cs': 'C#', '.kt': 'Kotlin', '.kts': 'Kotlin', '.swift': 'Swift',
+    '.rb': 'Ruby', '.php': 'PHP', '.sql': 'SQL', '.sh': 'Shell', '.ps1': 'PowerShell',
+    '.lua': 'Lua', '.dart': 'Dart', '.r': 'R', '.svelte': 'Svelte',
+}
 
 def txt(x,y,value,size=13,color=FG,anchor='start',weight='normal'):
     # Drop control characters invalid in XML, escape arbitrary API strings.
     value=''.join(c for c in str(value) if ord(c)>=32 or c in '\n\t')
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" text-anchor="{anchor}" font-weight="{weight}">{escape(value)}</text>'
 
+def save_svg(name, svg):
+    p=ASSETS/name; p.parent.mkdir(parents=True,exist_ok=True); tmp=p.with_suffix('.tmp'); tmp.write_text(svg,encoding='utf8'); tmp.replace(p)
+
 def card(name,h,body,w=500):
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" font-family="Arial, sans-serif"><rect x="1" y="1" width="{w-2}" height="{h-2}" rx="5" fill="{BG}" stroke="{BORDER}"/>{body}</svg>\n'
-    p=ASSETS/name; p.parent.mkdir(parents=True,exist_ok=True); tmp=p.with_suffix('.tmp'); tmp.write_text(svg,encoding='utf8'); tmp.replace(p)
+    save_svg(name, svg)
 
 def pending(name,title,message,w=500):
     if not (ASSETS/name).exists(): card(name,85,txt(18,29,title,16,ACC,weight='bold')+txt(18,56,message,13,MUTED),w)
@@ -29,25 +42,30 @@ def api(url,token=None,data=None,headers=None):
 
 def short(s,n): return s if len(s)<=n else s[:n-1]+'…'
 
-def render_repos(login,profile,repos):
+def repository_summary(login,profile,repos):
     # Never publish private repository metadata, even if the API response changes.
     repos=[r for r in repos if r.get('private') is False and r.get('visibility','public')=='public']
-    body=txt(18,29,login+' / GitHub statistics',17,ACC,weight='bold')
     metrics=[('Public repositories',profile['public_repos']),('Stars across public repositories',sum(r['stargazers_count'] for r in repos)),('Followers',profile['followers']),('Forks across public repositories',sum(r['forks_count'] for r in repos))]
-    for i,(label,v) in enumerate(metrics): body+=txt(18,57+i*23,label,13,MUTED)+txt(482,57+i*23,v,15,FG,'end','bold')
-    card('github-stats.svg',158,body)
     featured=sorted((r for r in repos if not r['fork'] and not r['archived'] and r['name'].lower()!=login.lower()),key=lambda r:(r['stargazers_count'],r['pushed_at'] or ''),reverse=True)[:2]
     preferred=[n.strip().casefold() for n in os.environ.get('FEATURED_REPOS','').split(',') if n.strip()]
     if preferred:
         public_by_name={r['name'].casefold():r for r in repos if not r['archived'] and r['name'].casefold()!=login.casefold()}
         chosen=[public_by_name[n] for n in dict.fromkeys(preferred) if n in public_by_name]
         featured=(chosen+[r for r in featured if r not in chosen])[:2]
+    return metrics, featured, repos
+
+def render_repos(login,profile,repos):
+    metrics, featured, repos = repository_summary(login, profile, repos)
+    body=txt(18,29,login+' / GitHub statistics',17,ACC,weight='bold')
+    for i,(label,v) in enumerate(metrics): body+=txt(18,57+i*23,label,13,MUTED)+txt(482,57+i*23,v,15,FG,'end','bold')
+    card('github-stats.svg',158,body)
     body=txt(18,29,'Featured projects',16,ACC,weight='bold')
     for i,r in enumerate(featured):
         y=55+i*63
         body+=txt(18,y,short(r['name'],37),15,FG,weight='bold')+txt(482,y,'★ '+str(r['stargazers_count']),13,ACC,'end')+txt(18,y+19,short(r['description'] or 'Public repository',62),12,MUTED)+txt(18,y+36,r.get('language') or 'Open source',11,ACC)
     if not featured: body+=txt(18,55,'No eligible public projects yet.',13,MUTED)
     card('github-projects.svg',max(85,47+63*len(featured)),body)
+    return metrics, featured, repos
 
 def streaks(counts,today):
     best=run=0; prev=None
@@ -84,6 +102,174 @@ def render_calendar(calendar,today=TODAY):
         body+=f'<path d="{path}" fill="none" stroke="#8a974d" stroke-width="1" stroke-dasharray="2 4" opacity=".65"/><g transform="translate({a[0]:.2f} {a[1]:.2f})"><path d="M0 0L7 -4A8 8 0 1 0 7 4Z" fill="{ACC}"><animateMotion path="M0 0 '+ ' '.join(f'L{x-a[0]:.2f} {y-a[1]:.2f}' for x,y in points[1:])+'" dur="18s" repeatCount="indefinite"/></path></g>'
     body+=txt(16,164,'Updated '+today.isoformat(),11,MUTED)+txt(884,164,'Less  ▪ ▪ ▪  More',11,MUTED,'end')
     card('github-activity.svg',178,body,900)
+    return counts
+
+def public_language_totals(login, repos, token):
+    totals = Counter()
+    for repo in repos:
+        if repo['fork']:
+            continue
+        owner = urllib.parse.quote(login, safe='')
+        name = urllib.parse.quote(repo['name'], safe='')
+        repo_url = f'https://api.github.com/repos/{owner}/{name}'
+        languages = api(repo_url + '/languages', token)
+        if languages:
+            totals.update(languages)
+            continue
+        # GitHub may not have classified a new repository yet. Count the actual
+        # sizes of recognized source files on its public default branch instead.
+        branch = urllib.parse.quote(repo['default_branch'], safe='')
+        try:
+            tree = api(f'{repo_url}/git/trees/{branch}?recursive=1', token)
+        except urllib.error.HTTPError as error:
+            if error.code == 409:  # An empty repository has no Git tree.
+                continue
+            raise
+        if tree.get('truncated'):
+            raise ValueError('Incomplete repository tree')
+        for entry in tree['tree']:
+            language = SOURCE_LANGUAGES.get(Path(entry['path']).suffix.lower())
+            if entry['type'] == 'blob' and language:
+                totals[language] += entry['size']
+    return totals
+
+def angular_panel(x, y, width, height, fill='#151c25', stroke='#414c36', cut=12):
+    right, bottom = x + width, y + height
+    path = f'M{x} {y}H{right-cut}L{right} {y+cut}V{bottom-cut}L{right-cut} {bottom}H{x}Z'
+    return f'<path d="{path}" fill="{fill}" stroke="{stroke}"/>'
+
+def dashboard_heading(x, y, label, size=15):
+    return '<g font-family="monospace">' + txt(x, y, label, size, ACC, weight='bold') + '</g>'
+
+def streak_gauge(current, best):
+    cx, cy, radius = 792, 177, 62
+    percent = 100 * current / best if best else 0
+    body = f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="#10151e" stroke="#2e3825" stroke-width="10"/>'
+    body += f'<circle cx="{cx}" cy="{cy}" r="{radius-13}" fill="none" stroke="#526039" stroke-width="1" stroke-dasharray="2 5"/>'
+    for index in range(40):
+        angle = math.tau * index / 40 - math.pi / 2
+        inner = radius + 12
+        outer = radius + (24 if index % 5 == 0 else 18)
+        color = ACC if index < 40 * percent / 100 else '#39482b'
+        x1, y1 = cx + inner * math.cos(angle), cy + inner * math.sin(angle)
+        x2, y2 = cx + outer * math.cos(angle), cy + outer * math.sin(angle)
+        body += f'<path d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}" stroke="{color}" stroke-width="{2 if index % 5 == 0 else 1.2}"/>'
+    if best:
+        body += f'<circle cx="{cx}" cy="{cy}" r="{radius}" pathLength="100" fill="none" stroke="{ACC}" stroke-width="10" stroke-dasharray="{percent:.3f} 100" transform="rotate(-90 {cx} {cy})"><animate attributeName="stroke-dasharray" from="0 100" to="{percent:.3f} 100" dur="1.6s" fill="freeze"/></circle>'
+    body += f'<g><path d="M{cx} {cy-radius-28}v14" stroke="{ACC}" stroke-width="2"/><circle cx="{cx}" cy="{cy-radius-28}" r="2" fill="{ACC}"/><animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="12s" repeatCount="indefinite"/></g>'
+    body += txt(cx, cy-19, 'STREAK', 10, MUTED, 'middle')
+    body += txt(cx, cy+17, f'{current:02d}', 39, ACC, 'middle', 'bold')
+    body += txt(cx, cy+36, 'DAYS', 10, MUTED, 'middle')
+    body += txt(625, 265, f'PERSONAL BEST: {best}', 12, MUTED)
+    body += txt(959, 265, f'{percent:.1f}%', 13, ACC, 'end', 'bold')
+    return body
+
+def contribution_history(counts, today):
+    months = [divmod(today.year * 12 + today.month - 1 - offset, 12) for offset in range(11, -1, -1)]
+    monthly = Counter()
+    for day, count in counts.items():
+        monthly[(day.year, day.month - 1)] += count
+    values = [monthly[month] for month in months]
+    x, top, width, height = 628, 321, 329, 76
+    baseline = top + height
+    peak = max(values, default=0)
+    scale = max(1, peak)
+    points = [(x + i * width / 11, baseline - value / scale * height) for i, value in enumerate(values)]
+    path = 'M' + ' L'.join(f'{px:.1f} {py:.1f}' for px, py in points)
+    area = f'{path} L{x+width} {baseline}H{x}Z'
+    body = ''.join(f'<path d="M{x} {top+height*i/4:.1f}H{x+width}" stroke="#29372c"/>' for i in range(5))
+    body += f'<path d="{area}" fill="url(#history-fill)"><animate attributeName="opacity" from="0" to="1" dur="1.8s" fill="freeze"/></path>'
+    body += f'<path d="{path}" fill="none" stroke="{ACC}" stroke-width="2.2" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.8s" fill="freeze"/></path>'
+    last_x, last_y = points[-1]
+    body += f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="3.2" fill="{ACC}"><animate attributeName="r" values="3.2;5;3.2" dur="2.4s" repeatCount="indefinite"/></circle>'
+    body += txt(x, 414, dt.date(months[0][0], months[0][1]+1, 1).strftime('%b').upper(), 10, MUTED)
+    body += txt(x+width/2, 414, f'12 MONTHS · PEAK {peak}', 10, MUTED, 'middle')
+    body += txt(x+width, 414, dt.date(months[-1][0], months[-1][1]+1, 1).strftime('%b').upper(), 10, MUTED, 'end')
+    return body
+
+def language_distribution(languages):
+    entries = sorted(((name, count) for name, count in languages.items() if count > 0), key=lambda item: (-item[1], item[0]))
+    total = sum(count for _, count in entries)
+    if len(entries) > 4:
+        entries = entries[:3] + [('Other', sum(count for _, count in entries[3:]))]
+    cx, cy, radius = 684, 510, 37
+    body = f'<circle cx="{cx}" cy="{cy}" r="{radius}" stroke="#29372c" stroke-width="13" fill="none"/>'
+    body += '<g font-family="monospace">' + txt(cx, cy+4, 'CODE', 11, ACC, 'middle', 'bold') + '</g>'
+    if not total:
+        return body + txt(748, 514, 'No public code yet.', 12, MUTED)
+    palette = [ACC, '#a9bc46', '#607a40', '#a1b08d']
+    offset = 0
+    for index, (name, count) in enumerate(entries):
+        percent = 100 * count / total
+        color = palette[index]
+        body += f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{color}" stroke-width="13" pathLength="100" stroke-dasharray="{percent:.5f} 100" stroke-dashoffset="{-offset:.5f}" transform="rotate(-90 {cx} {cy})"><animate attributeName="stroke-dasharray" from="0 100" to="{percent:.5f} 100" dur="1.5s" fill="freeze"/></circle>'
+        y = 480 + index * 21
+        body += f'<rect x="749" y="{y-9}" width="9" height="9" fill="{color}"/>'
+        body += txt(767, y, short(name, 18), 12, MUTED)
+        body += txt(959, y, f'{percent:.1f}%', 12, FG, 'end')
+        offset += percent
+    return body
+
+def render_dashboard(login, metrics, featured, counts, languages, today=TODAY):
+    current, best = streaks(counts, today)
+    body = f'''<defs>
+      <pattern id="network-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#26362a" stroke-width="0.7" opacity="0.4"/></pattern>
+      <linearGradient id="history-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACC}" stop-opacity="0.2"/><stop offset="1" stop-color="{ACC}" stop-opacity="0"/></linearGradient>
+      <clipPath id="project-copy"><rect x="40" y="397" width="445" height="115"/></clipPath>
+    </defs>
+    <path d="M25 4H978L996 22V553L970 579H24L4 559V25Z" fill="{BG}" stroke="#414c36" stroke-width="1.5"/>
+    <path d="M4 83V25L25 4H166L157 9H27L9 27V83Z" fill="{ACC}"><animate attributeName="opacity" values="1;0.55;1" dur="4s" repeatCount="indefinite"/></path>
+    <path d="M996 505V553L970 579H857L866 574H968L991 551V505Z" fill="{ACC}"/>
+    '''
+
+    body += angular_panel(22, 31, 566, 178)
+    body += dashboard_heading(40, 58, login.upper() + ' / STATISTICS', 18)
+    for index, (label, value) in enumerate(metrics):
+        y = 90 + index * 28
+        body += txt(40, y, label, 15, MUTED) + txt(566, y, value, 19, FG, 'end', 'bold')
+        if index < len(metrics) - 1:
+            body += f'<path d="M40 {y+8}H566" stroke="#27332e"/>'
+
+    body += angular_panel(22, 223, 566, 124)
+    body += dashboard_heading(40, 250, 'CONTRIBUTION STREAK')
+    for x, label, value in [(115, 'Contributions', sum(counts.values())), (305, 'Current streak', current), (494, 'Longest streak', best)]:
+        body += txt(x, 299, value, 32, ACC if x == 305 else FG, 'middle', 'bold')
+        body += txt(x, 325, label, 13, MUTED, 'middle')
+    body += '<path d="M210 273V326M400 273V326" stroke="#35432d"/>'
+
+    body += angular_panel(22, 361, 566, 155)
+    body += dashboard_heading(40, 388, 'FEATURED PROJECTS')
+    for index, repo in enumerate(featured):
+        y = 416 + index * 55
+        description = repo['description'] or 'Public repository'
+        body += '<g clip-path="url(#project-copy)">' + txt(40, y, short(repo['name'], 44), 17, FG, weight='bold')
+        body += txt(40, y+20, short(description, 62), 13, MUTED) + '</g>'
+        body += txt(566, y, '★ ' + str(repo['stargazers_count']), 16, ACC, 'end')
+        if index == 0 and len(featured) > 1:
+            body += f'<path d="M40 {y+29}H566" stroke="#27332e"/>'
+    if not featured:
+        body += txt(40, 424, 'No eligible public projects yet.', 14, MUTED)
+
+    body += angular_panel(22, 530, 168, 35, cut=10)
+    body += dashboard_heading(35, 552, 'REPOSITORIES ↗', 13)
+
+    body += angular_panel(606, 31, 372, 535, fill='#131c23', stroke='#63733a', cut=18)
+    body += angular_panel(606, 31, 372, 535, fill='url(#network-grid)', stroke='none', cut=18)
+    body += f'<path d="M606 91V47L622 31H720" stroke="{ACC}" stroke-width="2.3" fill="none"/>'
+    body += dashboard_heading(625, 57, 'NETWORK ANALYTICS', 15)
+    body += txt(625, 79, 'STREAK PERFORMANCE', 10, MUTED)
+    body += streak_gauge(current, best)
+    body += '<path d="M625 278H959M625 430H959" stroke="#435332"/>'
+    body += dashboard_heading(625, 302, 'CONTRIBUTION HISTORY', 13)
+    body += contribution_history(counts, today)
+    body += dashboard_heading(625, 453, 'LANGUAGE DISTRIBUTION', 13)
+    body += language_distribution(languages)
+    body += txt(625, 558, 'PUBLIC REPOS / SOURCE BYTES', 9, MUTED)
+    for x in (938, 951, 964):
+        body += f'<path d="M{x-11} 559l8-12h7l-8 12Z" fill="{ACC}"/>'
+
+    svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="583" viewBox="0 0 1000 583" font-family="Arial, sans-serif" role="img"><title>{escape(login)} GitHub statistics and network analytics</title>{body}</svg>\n'
+    save_svg('github-dashboard.svg', svg)
 
 def spotify_widget_tracks(user):
     # Read the song titles and artists from the already-authorized public widget.
@@ -158,6 +344,7 @@ def update_spotify():
 
 def init():
     for name,title in [('github-stats.svg','GitHub statistics'),('github-streak.svg','Contribution streak'),('github-projects.svg','Featured projects')]: pending(name,title,'Waiting for the first successful GitHub update.')
+    pending('github-dashboard.svg','GitHub statistics / Network analytics','Waiting for the first successful GitHub update.',1000)
     pending('github-activity.svg','Contribution log','Waiting for real contribution data.',900)
     pending('spotify.svg','Spotify / Recently played','Optional: connect Spotify using repository secrets.',760)
 
@@ -166,20 +353,28 @@ def main():
     if '--init' in sys.argv: return
     login=os.environ['GITHUB_REPOSITORY_OWNER']; token=os.environ.get('GH_TOKEN'); errors=[]
     base='https://api.github.com'; user=urllib.parse.quote(login,safe='')
+    repository_data = counts = None
     try:
         profile=api(f'{base}/users/{user}',token); repos=[]
         for p in range(1,1001):
             page=api(f'{base}/users/{user}/repos?type=owner&per_page=100&page={p}',token)
             repos.extend(page)
             if len(page)<100: break
-        render_repos(login,profile,repos)
+        repository_data = render_repos(login,profile,repos)
     except Exception as e: errors.append('Repository API: '+type(e).__name__)
     try:
         query='query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{weeks{contributionDays{date contributionCount}}}}}}'
         res=api(base+'/graphql',os.environ.get('PROFILE_TOKEN') or token,json.dumps({'query':query,'variables':{'login':login}}).encode(),{'Content-Type':'application/json'})
         if res.get('errors'): raise RuntimeError('GraphQL returned errors')
-        render_calendar(res['data']['user']['contributionsCollection']['contributionCalendar'])
+        counts = render_calendar(res['data']['user']['contributionsCollection']['contributionCalendar'])
     except Exception as e: errors.append('Contribution API: '+type(e).__name__+' (check token access; see installation guide)')
+    if repository_data is not None and counts is not None:
+        try:
+            metrics, featured, public_repos = repository_data
+            languages = public_language_totals(login, public_repos, token)
+            render_dashboard(login, metrics, featured, counts, languages)
+        except Exception as e:
+            errors.append('Network analytics: ' + type(e).__name__)
     try:
         update_spotify()
     except Exception as e:

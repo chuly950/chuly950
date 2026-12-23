@@ -21,21 +21,8 @@ Hi! I'm **Chuly**, a student and developer from Bolivia. Passionate about backen
 
 <img src="./assets/section-01.png" width="100%" alt="01 / GitHub Stats" />
 
-<!-- Local SVG cards updated by GitHub Actions. -->
-<table>
-<tr>
-<td width="61%" valign="top">
-  <img src="./assets/github-stats.svg" width="100%" alt="GitHub statistics" />
-  <img src="./assets/github-streak.svg" width="100%" alt="Contribution streak" />
-  <a href="https://github.com/chuly958?tab=repositories"><img src="./assets/github-projects.svg" width="100%" alt="Featured projects" /></a>
-  <a href="https://github.com/chuly958?tab=repositories"><img src="./assets/link-repositories.png" height="30" alt="All repositories" /></a>
-</td>
-<td width="39%" valign="top">
-  <img src="./assets/night-city.png" width="100%" alt="Night City — original geometric city illustration" />
-  <p align="center"><sub>URBAN NETWORK / 2077</sub></p>
-</td>
-</tr>
-</table>
+<!-- Animated dashboard updated by GitHub Actions. -->
+<a href="https://github.com/chuly950?tab=repositories"><img src="./assets/github-dashboard.svg" width="100%" alt="GitHub statistics, contribution streak, featured projects, contribution history and language distribution" /></a>
 
 <img src="./assets/section-02.png" width="100%" alt="02 / Tech stack" />
 

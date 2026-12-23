@@ -10,6 +10,8 @@ En Settings > Actions > General, permite GitHub Actions. El workflow solicita `c
 
 El usuario se obtiene automáticamente del propietario del repositorio. Los proyectos se seleccionan únicamente de repositorios públicos propios, no archivados ni forks, según estrellas y fecha de actualización. No necesitas introducir nombres. Opcionalmente, crea una variable de repositorio `FEATURED_REPOS` en Settings > Secrets and variables > Actions > Variables, con hasta dos nombres públicos separados por comas. Si un nombre no es elegible, el generador no lo publica y usa alternativas públicas.
 
+El panel animado incluye la racha actual, el historial mensual del calendario y la distribución de lenguajes por bytes de código de repositorios públicos propios. Si GitHub todavía no ha clasificado un repositorio, calcula la distribución a partir del tamaño de sus archivos fuente reconocidos.
+
 ## 3. Repositorios privados
 
 En tu perfil personal de GitHub, busca Contribution settings > Private contributions y habilítalo si quieres compartir los recuentos anónimos de actividad privada. La API puede mostrar distintos recuentos según los permisos y la configuración. El calendario no publica nombres, código, enlaces ni descripciones privadas. La tarjeta de repositorios y sus estadísticas siempre se limita a proyectos públicos.
