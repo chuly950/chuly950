@@ -1,54 +1,68 @@
-<h1 align="left">Hey 👋 What's up?</h1>
+<!-- CHULY | Professional Cyberpunk. Replace YOUR_GITHUB_USERNAME, REPO_ONE, REPO_TWO. -->
+<p align="center">
+  <img src="assets/header.svg" width="100%" alt="CHULY — Build. Learn. Repeat." />
+</p>
+<p align="center">
+  <a href="https://github.com/YOUR_GITHUB_USERNAME"><img src="assets/link-github.svg" height="32" alt="GitHub" /></a>&nbsp;
+  <a href="https://github.com/YOUR_GITHUB_USERNAME?tab=repositories"><img src="assets/link-repositories.svg" height="32" alt="Repositories" /></a>&nbsp;
+  <a href="https://YOUR_GITHUB_USERNAME.github.io/"><img src="assets/link-game.svg" height="32" alt="Retro terminal" /></a>
+</p>
 
-###
+Hi! I'm **Chuly**, a student and developer from Bolivia. Passionate about backend development, software engineering and open-source technologies.
 
-<p align="left">I'm Chuly, a student from Bolivia.</p>
+<details>
+<summary><b>More about me</b></summary>
 
-###
+- Creating bugs since 2020.
+- Currently learning Go, Python and exploring Rust.
+- My goal is to contribute to open-source projects and master backend development.
 
-<h2 align="left">About me</h2>
+</details>
 
-###
+<img src="assets/section-01.svg" width="100%" alt="01 / GitHub Stats" />
 
-<p align="left">✨ Creating bugs since: 2020 (though I occasionally fix them too).<br>📚 Currently learning: Go, Python, and the dark art of centering a div.<br>🎯 Goals: Contribute to open-source projects and master backend development.<br>🎲 Fun fact: I can write code faster than I can explain what it actually does.</p>
+<!-- Replace YOUR_GITHUB_USERNAME in the URLs. External cards depend on their respective services. -->
+<table>
+<tr>
+<td width="61%" valign="top">
+  <img src="https://github-readme-stats.vercel.app/api?username=YOUR_GITHUB_USERNAME&amp;show_icons=true&amp;hide_border=false&amp;bg_color=10151E&amp;title_color=DAFA00&amp;text_color=E6EDF3&amp;icon_color=DAFA00&amp;border_color=343B3F" width="100%" alt="GitHub statistics" />
+  <img src="https://streak-stats.demolab.com?user=YOUR_GITHUB_USERNAME&amp;background=10151E&amp;border=343B3F&amp;stroke=343B3F&amp;ring=DAFA00&amp;fire=DAFA00&amp;currStreakNum=E6EDF3&amp;sideNums=E6EDF3&amp;currStreakLabel=DAFA00&amp;sideLabels=8B949E&amp;dates=8B949E" width="100%" alt="Contribution streak" />
+  <h3>Featured projects</h3>
+  <a href="https://github.com/YOUR_GITHUB_USERNAME/REPO_ONE"><img src="https://github-readme-stats.vercel.app/api/pin/?username=YOUR_GITHUB_USERNAME&amp;repo=REPO_ONE&amp;bg_color=10151E&amp;title_color=DAFA00&amp;text_color=E6EDF3&amp;icon_color=DAFA00&amp;border_color=343B3F" width="100%" alt="Featured project 1" /></a>
+  <a href="https://github.com/YOUR_GITHUB_USERNAME/REPO_TWO"><img src="https://github-readme-stats.vercel.app/api/pin/?username=YOUR_GITHUB_USERNAME&amp;repo=REPO_TWO&amp;bg_color=10151E&amp;title_color=DAFA00&amp;text_color=E6EDF3&amp;icon_color=DAFA00&amp;border_color=343B3F" width="100%" alt="Featured project 2" /></a>
+  <br />
+  <a href="https://github.com/YOUR_GITHUB_USERNAME?tab=repositories"><img src="assets/link-repositories.svg" height="30" alt="All repositories" /></a>
+</td>
+<td width="39%" valign="top">
+  <img src="assets/night-city.svg" width="100%" alt="Night City — original geometric city illustration" />
+  <p align="center"><sub>URBAN NETWORK / 2077</sub></p>
+</td>
+</tr>
+</table>
 
-###
+<img src="assets/section-02.svg" width="100%" alt="02 / Tech stack" />
 
-<h2 align="left">I code with (XD)</h2>
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=java,python,go,rust,spring&amp;theme=dark" alt="Java, Python, Go, Rust, Spring" /><br />
+  <img src="https://skillicons.dev/icons?i=mysql,postgres,tailwind,linux&amp;theme=dark" alt="MySQL, PostgreSQL, Tailwind CSS, Linux" />
+  <img src="https://cdn.simpleicons.org/n8n/EA4B71" width="42" height="42" alt="n8n" />
+</p>
 
-###
+<img src="assets/section-03.svg" width="100%" alt="03 / Activity" />
 
-<div align="left">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" height="40" alt="java logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="40" alt="python logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" height="40" alt="mysql logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" height="40" alt="spring logo"  />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg" height="40" alt="linux logo"  />
-</div>
+<!-- Replace the next image with your existing Pac-Man <picture> or Markdown image. -->
+<img src="assets/activity-placeholder.svg" width="100%" alt="Connect your contribution widget" />
 
-###
+<img src="assets/section-04.svg" width="100%" alt="04 / Radio" />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/chuly950/chuly950/output/pacman-contribution-graph-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/chuly950/chuly950/output/pacman-contribution-graph.svg">
-  <img alt="pacman contribution graph" src="https://raw.githubusercontent.com/chuly950/chuly950/output/pacman-contribution-graph.svg">
-</picture>
+<!-- Replace the next image with your original Spotify recently played widget. -->
+<p align="center"><img src="assets/spotify-placeholder.svg" width="100%" alt="Connect your Spotify widget" /></p>
 
-###
-<div align="center">
-  <a href="https://open.spotify.com">
-    <img src="https://spotify-recently-played-readme.vercel.app/api?user=chulyfloo&count=5&unique=true&width=400" alt="Spotify Recently Played" />
-  </a>
-</div>
+<img src="assets/section-05.svg" width="100%" alt="05 / Retro terminal" />
 
-###
+<p align="center">
+  <a href="https://YOUR_GITHUB_USERNAME.github.io/"><img src="assets/retro-terminal.svg" width="80%" alt="Open the playable retro terminal in your browser" /></a>
+  <br /><sub>Click to play · Arrow keys / WASD · Space to scan · Reset</sub>
+</p>
 
-<div align="center">
-  <img height="200" src="https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGszNmp2dTJiZ3lxbjZncndzeXExdGo2MGtscDFjamFodDUxNXkydiZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/zDNNQzeAotyGQ/giphy.gif"  />
-</div>
-
-###
+<img src="assets/footer.svg" width="100%" alt="End of transmission" />
