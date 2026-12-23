@@ -142,26 +142,35 @@ def dashboard_heading(x, y, label, size=15):
     return '<g font-family="monospace">' + txt(x, y, label, size, ACC, weight='bold') + '</g>'
 
 def streak_gauge(current, best):
-    cx, cy, radius = 792, 177, 62
+    cx, cy, radius = 792, 169, 63
     percent = 100 * current / best if best else 0
-    body = f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="#10151e" stroke="#2e3825" stroke-width="10"/>'
-    body += f'<circle cx="{cx}" cy="{cy}" r="{radius-13}" fill="none" stroke="#526039" stroke-width="1" stroke-dasharray="2 5"/>'
-    for index in range(40):
-        angle = math.tau * index / 40 - math.pi / 2
-        inner = radius + 12
-        outer = radius + (24 if index % 5 == 0 else 18)
-        color = ACC if index < 40 * percent / 100 else '#39482b'
+    body = f'<path d="M{cx-105} {cy}h27m156 0h27M{cx-84} {cy-5}v10m168-10v10" stroke="#687b39" stroke-width="1" fill="none"/>'
+    body += f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="#10171d" stroke="#303f29" stroke-width="11"/>'
+    body += f'<circle cx="{cx}" cy="{cy}" r="{radius-13}" fill="none" stroke="#657942" stroke-width="1.1" stroke-dasharray="2 5"><animateTransform attributeName="transform" type="rotate" from="360 {cx} {cy}" to="0 {cx} {cy}" dur="28s" repeatCount="indefinite"/></circle>'
+    body += f'<circle cx="{cx}" cy="{cy}" r="{radius-23}" fill="none" stroke="#34452c" stroke-width="0.7" stroke-dasharray="1 7"/>'
+    tick_count = 48
+    for index in range(tick_count):
+        angle = math.tau * index / tick_count - math.pi / 2
+        inner = radius + 11
+        outer = radius + (24 if index % 6 == 0 else 17)
+        color = ACC if index < tick_count * percent / 100 else '#39482b'
         x1, y1 = cx + inner * math.cos(angle), cy + inner * math.sin(angle)
         x2, y2 = cx + outer * math.cos(angle), cy + outer * math.sin(angle)
-        body += f'<path d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}" stroke="{color}" stroke-width="{2 if index % 5 == 0 else 1.2}"/>'
+        body += f'<path d="M{x1:.1f} {y1:.1f}L{x2:.1f} {y2:.1f}" stroke="{color}" stroke-width="{2 if index % 6 == 0 else 1.2}"/>'
     if best:
-        body += f'<circle cx="{cx}" cy="{cy}" r="{radius}" pathLength="100" fill="none" stroke="{ACC}" stroke-width="10" stroke-dasharray="{percent:.3f} 100" transform="rotate(-90 {cx} {cy})"><animate attributeName="stroke-dasharray" from="0 100" to="{percent:.3f} 100" dur="1.6s" fill="freeze"/></circle>'
-    body += f'<g><path d="M{cx} {cy-radius-28}v14" stroke="{ACC}" stroke-width="2"/><circle cx="{cx}" cy="{cy-radius-28}" r="2" fill="{ACC}"/><animateTransform attributeName="transform" type="rotate" from="0 {cx} {cy}" to="360 {cx} {cy}" dur="12s" repeatCount="indefinite"/></g>'
-    body += txt(cx, cy-19, 'STREAK', 10, MUTED, 'middle')
+        body += f'<circle cx="{cx}" cy="{cy}" r="{radius}" pathLength="100" fill="none" stroke="{ACC}" stroke-width="11" stroke-dasharray="{percent:.3f} 100" transform="rotate(-90 {cx} {cy})"><animate attributeName="stroke-dasharray" from="0 100" to="{percent:.3f} 100" dur="1.4s" fill="freeze"/></circle>'
+    body += f'''<g>
+      <circle cx="{cx}" cy="{cy}" r="{radius+25}" pathLength="100" fill="none" stroke="{ACC}" stroke-width="5" stroke-dasharray="6 94" stroke-dashoffset="3" opacity="0.12"/>
+      <circle cx="{cx}" cy="{cy}" r="{radius+25}" pathLength="100" fill="none" stroke="{ACC}" stroke-width="1.3" stroke-dasharray="6 94" stroke-dashoffset="3"/>
+      <path d="M{cx+radius+8} {cy}h20" stroke="{ACC}" stroke-width="1.8"/>
+      <circle cx="{cx+radius+28}" cy="{cy}" r="2.1" fill="{ACC}"/>
+      <animateTransform attributeName="transform" type="rotate" from="-90 {cx} {cy}" to="270 {cx} {cy}" dur="9s" repeatCount="indefinite"/>
+    </g>'''
+    body += '<g font-family="monospace">' + txt(cx, cy-19, 'STREAK', 10, MUTED, 'middle')
     body += txt(cx, cy+17, f'{current:02d}', 39, ACC, 'middle', 'bold')
-    body += txt(cx, cy+36, 'DAYS', 10, MUTED, 'middle')
-    body += txt(625, 265, f'PERSONAL BEST: {best}', 12, MUTED)
-    body += txt(959, 265, f'{percent:.1f}%', 13, ACC, 'end', 'bold')
+    body += txt(cx, cy+36, 'DAYS', 10, MUTED, 'middle') + '</g>'
+    body += '<g font-family="monospace">' + txt(625, 255, f'PERSONAL BEST: {best}', 11, MUTED)
+    body += txt(959, 255, f'{percent:.1f}%', 13, ACC, 'end', 'bold') + '</g>'
     return body
 
 def contribution_history(counts, today):
@@ -170,7 +179,7 @@ def contribution_history(counts, today):
     for day, count in counts.items():
         monthly[(day.year, day.month - 1)] += count
     values = [monthly[month] for month in months]
-    x, top, width, height = 628, 321, 329, 76
+    x, top, width, height = 628, 315, 329, 76
     baseline = top + height
     peak = max(values, default=0)
     scale = max(1, peak)
@@ -181,10 +190,15 @@ def contribution_history(counts, today):
     body += f'<path d="{area}" fill="url(#history-fill)"><animate attributeName="opacity" from="0" to="1" dur="1.8s" fill="freeze"/></path>'
     body += f'<path d="{path}" fill="none" stroke="{ACC}" stroke-width="2.2" stroke-linejoin="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" from="100" to="0" dur="1.8s" fill="freeze"/></path>'
     last_x, last_y = points[-1]
-    body += f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="3.2" fill="{ACC}"><animate attributeName="r" values="3.2;5;3.2" dur="2.4s" repeatCount="indefinite"/></circle>'
-    body += txt(x, 414, dt.date(months[0][0], months[0][1]+1, 1).strftime('%b').upper(), 10, MUTED)
-    body += txt(x+width/2, 414, f'12 MONTHS · PEAK {peak}', 10, MUTED, 'middle')
-    body += txt(x+width, 414, dt.date(months[-1][0], months[-1][1]+1, 1).strftime('%b').upper(), 10, MUTED, 'end')
+    body += f'<circle cx="{last_x:.1f}" cy="{last_y:.1f}" r="3.2" fill="{ACC}"><animate attributeName="r" values="3.2;4.8;3.2" dur="2.4s" repeatCount="indefinite"/></circle>'
+    body += f'''<g opacity="0">
+      <circle r="7" fill="{ACC}" opacity="0.18"/><circle r="2.7" fill="{ACC}"/>
+      <animateMotion path="{path}" begin="1.8s" dur="7s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.06;0.91;1" begin="1.8s" dur="7s" repeatCount="indefinite"/>
+    </g>'''
+    body += '<g font-family="monospace">' + txt(x, 408, dt.date(months[0][0], months[0][1]+1, 1).strftime('%b').upper(), 10, MUTED)
+    body += txt(x+width/2, 408, f'12 MONTHS / PEAK {peak}', 10, MUTED, 'middle')
+    body += txt(x+width, 408, dt.date(months[-1][0], months[-1][1]+1, 1).strftime('%b').upper(), 10, MUTED, 'end') + '</g>'
     return body
 
 def language_distribution(languages):
@@ -192,29 +206,37 @@ def language_distribution(languages):
     total = sum(count for _, count in entries)
     if len(entries) > 4:
         entries = entries[:3] + [('Other', sum(count for _, count in entries[3:]))]
-    cx, cy, radius = 684, 510, 37
+    cx, cy, radius = 684, 502, 38
     body = f'<circle cx="{cx}" cy="{cy}" r="{radius}" stroke="#29372c" stroke-width="13" fill="none"/>'
     body += '<g font-family="monospace">' + txt(cx, cy+4, 'CODE', 11, ACC, 'middle', 'bold') + '</g>'
     if not total:
-        return body + txt(748, 514, 'No public code yet.', 12, MUTED)
+        return body + txt(748, 506, 'No public code yet.', 12, MUTED)
     palette = [ACC, '#a9bc46', '#607a40', '#a1b08d']
     offset = 0
     for index, (name, count) in enumerate(entries):
         percent = 100 * count / total
         color = palette[index]
-        body += f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{color}" stroke-width="13" pathLength="100" stroke-dasharray="{percent:.5f} 100" stroke-dashoffset="{-offset:.5f}" transform="rotate(-90 {cx} {cy})"><animate attributeName="stroke-dasharray" from="0 100" to="{percent:.5f} 100" dur="1.5s" fill="freeze"/></circle>'
-        y = 480 + index * 21
-        body += f'<rect x="749" y="{y-9}" width="9" height="9" fill="{color}"/>'
+        gap = min(1.2, percent * 0.18) if len(entries) > 1 else 0
+        segment = percent - gap
+        start = offset + gap / 2
+        duration = 1.25 + index * 0.12
+        body += f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{color}" stroke-width="13" pathLength="100" stroke-dasharray="{segment:.5f} 100" stroke-dashoffset="{-start:.5f}" transform="rotate(-90 {cx} {cy})"><animate attributeName="stroke-dasharray" from="0 100" to="{segment:.5f} 100" dur="{duration:.2f}s" fill="freeze"/></circle>'
+        y = 474 + index * 21
+        body += f'<g><rect x="749" y="{y-9}" width="9" height="9" fill="{color}"/>'
         body += txt(767, y, short(name, 18), 12, MUTED)
         body += txt(959, y, f'{percent:.1f}%', 12, FG, 'end')
+        body += f'<animate attributeName="opacity" from="0.2" to="1" dur="{0.6+index*0.12:.2f}s" fill="freeze"/></g>'
         offset += percent
     return body
 
 def render_dashboard(login, metrics, featured, counts, languages, today=TODAY):
     current, best = streaks(counts, today)
+    network_panel = 'M622 31H960L978 49V548L960 566H606V47Z'
     body = f'''<defs>
-      <pattern id="network-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#26362a" stroke-width="0.7" opacity="0.4"/></pattern>
-      <linearGradient id="history-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACC}" stop-opacity="0.2"/><stop offset="1" stop-color="{ACC}" stop-opacity="0"/></linearGradient>
+      <pattern id="network-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#293a2d" stroke-width="0.8" opacity="0.52"/></pattern>
+      <linearGradient id="history-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACC}" stop-opacity="0.25"/><stop offset="1" stop-color="{ACC}" stop-opacity="0.015"/></linearGradient>
+      <linearGradient id="network-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACC}" stop-opacity="0"/><stop offset="0.88" stop-color="{ACC}" stop-opacity="0.045"/><stop offset="0.92" stop-color="{ACC}" stop-opacity="0.09"/><stop offset="1" stop-color="{ACC}" stop-opacity="0"/></linearGradient>
+      <clipPath id="network-clip"><path d="{network_panel}"/></clipPath>
       <clipPath id="project-copy"><rect x="40" y="397" width="445" height="115"/></clipPath>
     </defs>
     <path d="M25 4H978L996 22V553L970 579H24L4 559V25Z" fill="{BG}" stroke="#414c36" stroke-width="1.5"/>
@@ -253,18 +275,19 @@ def render_dashboard(login, metrics, featured, counts, languages, today=TODAY):
     body += angular_panel(22, 530, 168, 35, cut=10)
     body += dashboard_heading(35, 552, 'REPOSITORIES ↗', 13)
 
-    body += angular_panel(606, 31, 372, 535, fill='#131c23', stroke='#63733a', cut=18)
-    body += angular_panel(606, 31, 372, 535, fill='url(#network-grid)', stroke='none', cut=18)
+    body += f'<path d="{network_panel}" fill="#131c23" stroke="#63733a"/>'
+    body += f'<path d="{network_panel}" fill="url(#network-grid)"/>'
+    body += '<g clip-path="url(#network-clip)"><rect x="606" y="-25" width="372" height="64" fill="url(#network-scan)"><animate attributeName="y" from="-25" to="566" dur="9s" repeatCount="indefinite"/></rect></g>'
     body += f'<path d="M606 91V47L622 31H720" stroke="{ACC}" stroke-width="2.3" fill="none"/>'
     body += dashboard_heading(625, 57, 'NETWORK ANALYTICS', 15)
-    body += txt(625, 79, 'STREAK PERFORMANCE', 10, MUTED)
+    body += '<g font-family="monospace">' + txt(625, 79, 'STREAK PERFORMANCE', 10, MUTED) + '</g>'
     body += streak_gauge(current, best)
-    body += '<path d="M625 278H959M625 430H959" stroke="#435332"/>'
-    body += dashboard_heading(625, 302, 'CONTRIBUTION HISTORY', 13)
+    body += '<path d="M625 270H959M625 422H959" stroke="#435332"/>'
+    body += dashboard_heading(625, 292, 'CONTRIBUTION HISTORY', 13)
     body += contribution_history(counts, today)
-    body += dashboard_heading(625, 453, 'LANGUAGE DISTRIBUTION', 13)
+    body += dashboard_heading(625, 445, 'LANGUAGE DISTRIBUTION', 13)
     body += language_distribution(languages)
-    body += txt(625, 558, 'PUBLIC REPOS / SOURCE BYTES', 9, MUTED)
+    body += '<g font-family="monospace">' + txt(625, 558, 'PUBLIC REPOS / SOURCE BYTES', 9, MUTED) + '</g>'
     for x in (938, 951, 964):
         body += f'<path d="M{x-11} 559l8-12h7l-8 12Z" fill="{ACC}"/>'
 
