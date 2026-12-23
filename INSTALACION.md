@@ -10,11 +10,13 @@ En Settings > Actions > General, permite GitHub Actions. El workflow solicita `c
 
 El usuario se obtiene automáticamente del propietario del repositorio. Los proyectos se seleccionan únicamente de repositorios públicos propios, no archivados ni forks, según estrellas y fecha de actualización. No necesitas introducir nombres. Opcionalmente, crea una variable de repositorio `FEATURED_REPOS` en Settings > Secrets and variables > Actions > Variables, con hasta dos nombres públicos separados por comas. Si un nombre no es elegible, el generador no lo publica y usa alternativas públicas.
 
-El panel animado incluye la racha actual, el historial mensual del calendario y la distribución de lenguajes por bytes de código de repositorios públicos propios. Si GitHub todavía no ha clasificado un repositorio, calcula la distribución a partir del tamaño de sus archivos fuente reconocidos.
+El panel animado incluye la racha actual, el historial mensual del calendario y la distribución de lenguajes por bytes de código de tus repositorios públicos y privados propios. Si GitHub todavía no ha clasificado un repositorio, calcula la distribución a partir del tamaño de sus archivos fuente reconocidos. La distribución solo publica los porcentajes agregados por lenguaje.
 
 ## 3. Repositorios privados
 
 En tu perfil personal de GitHub, busca Contribution settings > Private contributions y habilítalo si quieres compartir los recuentos anónimos de actividad privada. La API puede mostrar distintos recuentos según los permisos y la configuración. El calendario no publica nombres, código, enlaces ni descripciones privadas. La tarjeta de repositorios y sus estadísticas siempre se limita a proyectos públicos.
+
+Para actualizar los porcentajes de lenguajes privados, crea un token de acceso personal de granularidad fina para los repositorios que quieras incluir, con permisos de lectura de Metadata y Contents. Guárdalo como secreto de Actions `LANGUAGE_TOKEN`. Si el secreto falta o pierde acceso, el panel conserva los últimos porcentajes privados calculados y su fecha de actualización mientras continúa regenerando las estadísticas públicas.
 
 Si la consulta GraphQL de contribuciones falla con el token automático, crea un token personal de acceso con los mínimos permisos necesarios para consultar el calendario y guárdalo como secreto de Actions `PROFILE_TOKEN` (Settings > Secrets and variables > Actions > New repository secret). Para consultar únicamente actividad visible públicamente, prueba primero un token sin acceso a repositorios privados. Un token personal del propietario puede devolver actividad privada agregada: configúralo solo si deseas publicarla. Nunca pegues tokens en el README, en el código ni en el chat. El token personal solo se utiliza para la consulta del calendario, no para listar repositorios ni para publicar commits.
 

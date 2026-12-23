@@ -14,7 +14,8 @@ SOURCE_LANGUAGES = {
     '.html': 'HTML', '.htm': 'HTML', '.css': 'CSS', '.scss': 'SCSS', '.vue': 'Vue',
     '.c': 'C', '.h': 'C', '.cpp': 'C++', '.cc': 'C++', '.hpp': 'C++',
     '.cs': 'C#', '.kt': 'Kotlin', '.kts': 'Kotlin', '.swift': 'Swift',
-    '.rb': 'Ruby', '.php': 'PHP', '.sql': 'SQL', '.sh': 'Shell', '.ps1': 'PowerShell',
+    '.rb': 'Ruby', '.php': 'PHP', '.sql': 'SQL', '.sh': 'Shell', '.bash': 'Shell',
+    '.zsh': 'Shell', '.ps1': 'PowerShell',
     '.lua': 'Lua', '.dart': 'Dart', '.r': 'R', '.svelte': 'Svelte',
 }
 
@@ -104,7 +105,7 @@ def render_calendar(calendar,today=TODAY):
     card('github-activity.svg',178,body,900)
     return counts
 
-def public_language_totals(login, repos, token):
+def repository_language_totals(login, repos, token):
     totals = Counter()
     for repo in repos:
         if repo['fork']:
@@ -117,7 +118,7 @@ def public_language_totals(login, repos, token):
             totals.update(languages)
             continue
         # GitHub may not have classified a new repository yet. Count the actual
-        # sizes of recognized source files on its public default branch instead.
+        # sizes of recognized source files on its default branch instead.
         branch = urllib.parse.quote(repo['default_branch'], safe='')
         try:
             tree = api(f'{repo_url}/git/trees/{branch}?recursive=1', token)
@@ -128,10 +129,80 @@ def public_language_totals(login, repos, token):
         if tree.get('truncated'):
             raise ValueError('Incomplete repository tree')
         for entry in tree['tree']:
-            language = SOURCE_LANGUAGES.get(Path(entry['path']).suffix.lower())
+            path = Path(entry['path'])
+            language = SOURCE_LANGUAGES.get(path.suffix.lower())
+            if path.name in ('.bashrc', '.bash_profile', '.zshrc'):
+                language = 'Shell'
             if entry['type'] == 'blob' and language:
                 totals[language] += entry['size']
     return totals
+
+def owned_private_repositories(login, token):
+    account = api('https://api.github.com/user', token)
+    if account['login'].casefold() != login.casefold():
+        raise PermissionError('Language token must belong to the profile owner')
+    private_repos = []
+    for page in range(1, 1001):
+        repos = api(f'https://api.github.com/user/repos?visibility=private&affiliation=owner&per_page=100&page={page}', token)
+        private_repos.extend(repo for repo in repos if repo['private'] and repo['owner']['login'].casefold() == login.casefold() and not repo['fork'])
+        if len(repos) < 100:
+            break
+    if not private_repos:
+        raise PermissionError('Language token has no access to owned private projects')
+    return private_repos
+
+def language_breakdown(totals):
+    totals = Counter(totals)
+    totals['Shell'] += totals.pop('Bash', 0)
+    ranked = sorted(((name, count) for name, count in totals.items() if count > 0), key=lambda item: (-item[1], item[0]))
+    total = sum(count for _, count in ranked)
+    if not total:
+        return []
+    if len(ranked) > 5:
+        preferred = {'Python', 'Rust', 'Shell'}
+        selected = [item for item in ranked if item[0] in preferred]
+        selected += [item for item in ranked if item[0] not in preferred][:4-len(selected)]
+        selected.sort(key=lambda item: (-item[1], item[0]))
+        selected.append(('Other', total - sum(count for _, count in selected)))
+        ranked = selected
+    return [(name, 100 * count / total) for name, count in ranked]
+
+def cached_private_languages():
+    try:
+        root = ElementTree.parse(ASSETS / 'github-dashboard.svg').getroot()
+        metadata = root.find('{http://www.w3.org/2000/svg}metadata[@id="language-data"]')
+        if metadata is None:
+            return None
+        data = json.loads(metadata.text)
+        if not isinstance(data, dict) or data.get('private') is not True:
+            return None
+        entries = [(name, float(percent)) for name, percent in data['entries']]
+        if not all(isinstance(name, str) and math.isfinite(percent) and 0 < percent <= 100 for name, percent in entries):
+            return None
+        if entries and not math.isclose(sum(percent for _, percent in entries), 100, abs_tol=0.01):
+            return None
+        return entries, True, dt.date.fromisoformat(data['updated'])
+    except (OSError, ElementTree.ParseError, ValueError, TypeError, KeyError):
+        return None
+
+def profile_language_data(login, public_repos, token):
+    if os.environ.get('INCLUDE_PRIVATE_LANGUAGES') == 'true':
+        try:
+            private_token = os.environ.get('LANGUAGE_TOKEN')
+            if not private_token:
+                raise PermissionError('LANGUAGE_TOKEN is not configured')
+            private_repos = owned_private_repositories(login, private_token)
+            totals = repository_language_totals(login, public_repos, token)
+            totals.update(repository_language_totals(login, private_repos, private_token))
+            return language_breakdown(totals), True, TODAY
+        except Exception as error:
+            cached = cached_private_languages()
+            if cached is None:
+                raise
+            print('::warning::Private language stats: ' + type(error).__name__ + ' (keeping last aggregate percentages)')
+            return cached
+    totals = repository_language_totals(login, public_repos, token)
+    return language_breakdown(totals), False, TODAY
 
 def angular_panel(x, y, width, height, fill='#151c25', stroke='#414c36', cut=12):
     right, bottom = x + width, y + height
@@ -201,38 +272,39 @@ def contribution_history(counts, today):
     body += txt(x+width, 408, dt.date(months[-1][0], months[-1][1]+1, 1).strftime('%b').upper(), 10, MUTED, 'end') + '</g>'
     return body
 
-def language_distribution(languages):
-    entries = sorted(((name, count) for name, count in languages.items() if count > 0), key=lambda item: (-item[1], item[0]))
-    total = sum(count for _, count in entries)
-    if len(entries) > 4:
-        entries = entries[:3] + [('Other', sum(count for _, count in entries[3:]))]
+def language_distribution(entries):
     cx, cy, radius = 684, 502, 38
     body = f'<circle cx="{cx}" cy="{cy}" r="{radius}" stroke="#29372c" stroke-width="13" fill="none"/>'
     body += '<g font-family="monospace">' + txt(cx, cy+4, 'CODE', 11, ACC, 'middle', 'bold') + '</g>'
-    if not total:
-        return body + txt(748, 506, 'No public code yet.', 12, MUTED)
-    palette = [ACC, '#a9bc46', '#607a40', '#a1b08d']
+    if not entries:
+        return body + txt(748, 506, 'No source code yet.', 12, MUTED)
+    palette = [ACC, '#a9bc46', '#607a40', '#8fa75a', '#a1b08d']
     offset = 0
-    for index, (name, count) in enumerate(entries):
-        percent = 100 * count / total
+    for index, (name, percent) in enumerate(entries):
         color = palette[index]
         gap = min(1.2, percent * 0.18) if len(entries) > 1 else 0
         segment = percent - gap
         start = offset + gap / 2
         duration = 1.25 + index * 0.12
         body += f'<circle cx="{cx}" cy="{cy}" r="{radius}" fill="none" stroke="{color}" stroke-width="13" pathLength="100" stroke-dasharray="{segment:.5f} 100" stroke-dashoffset="{-start:.5f}" transform="rotate(-90 {cx} {cy})"><animate attributeName="stroke-dasharray" from="0 100" to="{segment:.5f} 100" dur="{duration:.2f}s" fill="freeze"/></circle>'
-        y = 474 + index * 21
+        y = 472 + index * (18 if len(entries) > 4 else 21)
+        label = 'Shell (Bash)' if name == 'Shell' else name
         body += f'<g><rect x="749" y="{y-9}" width="9" height="9" fill="{color}"/>'
-        body += txt(767, y, short(name, 18), 12, MUTED)
-        body += txt(959, y, f'{percent:.1f}%', 12, FG, 'end')
+        body += txt(767, y, short(label, 18), 12, MUTED)
+        body += txt(959, y, '<0.1%' if 0 < percent < 0.05 else f'{percent:.1f}%', 12, FG, 'end')
         body += f'<animate attributeName="opacity" from="0.2" to="1" dur="{0.6+index*0.12:.2f}s" fill="freeze"/></g>'
         offset += percent
     return body
 
-def render_dashboard(login, metrics, featured, counts, languages, today=TODAY):
+def render_dashboard(login, metrics, featured, counts, language_entries, today=TODAY, private_languages=False, language_date=None):
     current, best = streaks(counts, today)
+    language_date = language_date or today
+    # Persist only the aggregate percentages shown in the public chart. This
+    # allows the daily dashboard to use the last valid distribution if access
+    # to the private repositories is temporarily unavailable.
+    language_metadata = json.dumps({'private': private_languages, 'updated': language_date.isoformat(), 'entries': language_entries}, ensure_ascii=False)
     network_panel = 'M622 31H960L978 49V548L960 566H606V47Z'
-    body = f'''<defs>
+    body = f'''<metadata id="language-data">{escape(language_metadata)}</metadata><defs>
       <pattern id="network-grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#293a2d" stroke-width="0.8" opacity="0.52"/></pattern>
       <linearGradient id="history-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACC}" stop-opacity="0.25"/><stop offset="1" stop-color="{ACC}" stop-opacity="0.015"/></linearGradient>
       <linearGradient id="network-scan" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{ACC}" stop-opacity="0"/><stop offset="0.88" stop-color="{ACC}" stop-opacity="0.045"/><stop offset="0.92" stop-color="{ACC}" stop-opacity="0.09"/><stop offset="1" stop-color="{ACC}" stop-opacity="0"/></linearGradient>
@@ -286,8 +358,9 @@ def render_dashboard(login, metrics, featured, counts, languages, today=TODAY):
     body += dashboard_heading(625, 292, 'CONTRIBUTION HISTORY', 13)
     body += contribution_history(counts, today)
     body += dashboard_heading(625, 445, 'LANGUAGE DISTRIBUTION', 13)
-    body += language_distribution(languages)
-    body += '<g font-family="monospace">' + txt(625, 558, 'PUBLIC REPOS / SOURCE BYTES', 9, MUTED) + '</g>'
+    body += language_distribution(language_entries)
+    scope = 'PUBLIC + PRIVATE' if private_languages else 'PUBLIC REPOS'
+    body += '<g font-family="monospace">' + txt(625, 558, f'{scope} / CODE BYTES · {language_date.strftime("%b %d").upper()}', 9, MUTED) + '</g>'
     for x in (938, 951, 964):
         body += f'<path d="M{x-11} 559l8-12h7l-8 12Z" fill="{ACC}"/>'
 
@@ -394,8 +467,8 @@ def main():
     if repository_data is not None and counts is not None:
         try:
             metrics, featured, public_repos = repository_data
-            languages = public_language_totals(login, public_repos, token)
-            render_dashboard(login, metrics, featured, counts, languages)
+            entries, private_languages, language_date = profile_language_data(login, public_repos, token)
+            render_dashboard(login, metrics, featured, counts, entries, private_languages=private_languages, language_date=language_date)
         except Exception as e:
             errors.append('Network analytics: ' + type(e).__name__)
     try:
