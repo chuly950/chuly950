@@ -1,0 +1,29 @@
+# CHULY958 — Functional Cyberpunk
+
+## 1. Subir los archivos
+
+Copia el contenido del ZIP a la raíz del repositorio público `chuly958/chuly958` (no dentro de otra carpeta). Incluye `.github`, `assets`, `docs` y `README.md`. Si la interfaz web omite la carpeta oculta `.github`, usa Git o crea los dos archivos del workflow y script desde Add file > Create new file con sus rutas completas.
+
+## 2. Activar las estadísticas reales
+
+En Settings > Actions > General, permite GitHub Actions. El workflow solicita `contents: write` para guardar los SVG. En Actions > Update profile cards > Run workflow, selecciona la rama predeterminada y ejecútalo. Se actualiza diariamente y conserva las últimas tarjetas válidas si una API falla. Revisa el log si el job falla.
+
+El usuario se obtiene automáticamente del propietario del repositorio. Los proyectos se seleccionan únicamente de repositorios públicos propios, no archivados ni forks, según estrellas y fecha de actualización. No necesitas introducir nombres. Opcionalmente, crea una variable de repositorio `FEATURED_REPOS` en Settings > Secrets and variables > Actions > Variables, con hasta dos nombres públicos separados por comas. Si un nombre no es elegible, el generador no lo publica y usa alternativas públicas.
+
+## 3. Repositorios privados
+
+En tu perfil personal de GitHub, busca Contribution settings > Private contributions y habilítalo si quieres compartir los recuentos anónimos de actividad privada. La API puede mostrar distintos recuentos según los permisos y la configuración. El calendario no publica nombres, código, enlaces ni descripciones privadas. La tarjeta de repositorios y sus estadísticas siempre se limita a proyectos públicos.
+
+Si la consulta GraphQL de contribuciones falla con el token automático, crea un token personal de acceso con los mínimos permisos necesarios para consultar el calendario y guárdalo como secreto de Actions `PROFILE_TOKEN` (Settings > Secrets and variables > Actions > New repository secret). Para consultar únicamente actividad visible públicamente, prueba primero un token sin acceso a repositorios privados. Un token personal del propietario puede devolver actividad privada agregada: configúralo solo si deseas publicarla. Nunca pegues tokens en el README, en el código ni en el chat. El token personal solo se utiliza para la consulta del calendario, no para listar repositorios ni para publicar commits.
+
+## 4. Spotify (opcional)
+
+Puedes reemplazar la imagen `assets/spotify.svg` en el README por tu widget anterior, o configurar un cliente OAuth en Spotify Developer Dashboard. Autoriza tu propia cuenta con el scope `user-read-recently-played` y obtén el refresh token mediante el flujo Authorization Code con una URI de redirección registrada. Guarda `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET` y `SPOTIFY_REFRESH_TOKEN` como secretos de Actions. No son variables públicas. El workflow actualizará tus cinco canciones recientes. Sin esas credenciales, la tarjeta indica que Spotify necesita conexión; no muestra canciones inventadas. Las reglas de acceso de Spotify dependen de la cuenta y de la aplicación.
+
+## 5. Minijuego
+
+Settings > Pages > Deploy from a branch > rama predeterminada > `/docs`. Tras un despliegue correcto, abre https://chuly958.github.io/chuly958/. También puedes abrir `docs/index.html` localmente. El README contiene una vista previa enlazada; GitHub no ejecuta JavaScript dentro del README.
+
+## 6. Comprobación
+
+El generador se ha probado con respuestas simuladas, no con tu cuenta. Los datos reales se obtienen al ejecutar Actions en GitHub. Las imágenes de encabezados son locales; los iconos tecnológicos aún usan servicios externos. Si alguno no carga, su texto alternativo sigue identificando la tecnología.

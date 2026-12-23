@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/chuly958"><img src="./assets/link-github.png" height="32" alt="GitHub" /></a>&nbsp;
   <a href="https://github.com/chuly958?tab=repositories"><img src="./assets/link-repositories.png" height="32" alt="Repositories" /></a>&nbsp;
-  <a href="https://chuly958.github.io/"><img src="./assets/link-game.png" height="32" alt="Retro terminal" /></a>
+  <a href="https://chuly958.github.io/chuly958/"><img src="./assets/link-game.png" height="32" alt="Retro terminal" /></a>
 </p>
 
 Hi! I'm **Chuly**, a student and developer from Bolivia. Passionate about backend development, software engineering and open-source technologies.
@@ -27,7 +27,7 @@ Hi! I'm **Chuly**, a student and developer from Bolivia. Passionate about backen
 <td width="61%" valign="top">
   <img src="./assets/github-stats.svg" width="100%" alt="GitHub statistics" />
   <img src="./assets/github-streak.svg" width="100%" alt="Contribution streak" />
-  <img src="./assets/github-projects.svg" width="100%" alt="Featured projects" />
+  <a href="https://github.com/chuly958?tab=repositories"><img src="./assets/github-projects.svg" width="100%" alt="Featured projects" /></a>
   <a href="https://github.com/chuly958?tab=repositories"><img src="./assets/link-repositories.png" height="30" alt="All repositories" /></a>
 </td>
 <td width="39%" valign="top">
@@ -47,18 +47,16 @@ Hi! I'm **Chuly**, a student and developer from Bolivia. Passionate about backen
 
 <img src="./assets/section-03.png" width="100%" alt="03 / Activity" />
 
-<!-- Replace the next image with your existing Pac-Man <picture> or Markdown image. -->
-<img src="./assets/activity-placeholder.png" width="100%" alt="Connect your contribution widget" />
+<a href="https://github.com/chuly958"><img src="./assets/github-activity.svg" width="100%" alt="Animated contribution calendar" /></a>
 
 <img src="./assets/section-04.png" width="100%" alt="04 / Radio" />
 
-<!-- Replace the next image with your original Spotify recently played widget. -->
-<p align="center"><img src="./assets/spotify-placeholder.png" width="100%" alt="Connect your Spotify widget" /></p>
+<p align="center"><img src="./assets/spotify.svg" width="85%" alt="Spotify recently played" /></p>
 
 <img src="./assets/section-05.png" width="100%" alt="05 / Retro terminal" />
 
 <p align="center">
-  <a href="https://chuly958.github.io/"><img src="./assets/retro-terminal.png" width="80%" alt="Open the playable retro terminal in your browser" /></a>
+  <a href="https://chuly958.github.io/chuly958/"><img src="./assets/retro-terminal.png" width="80%" alt="Open the playable retro terminal in your browser" /></a>
   <br /><sub>Click to play · Arrow keys / WASD · Space to scan · Reset</sub>
 </p>
 
