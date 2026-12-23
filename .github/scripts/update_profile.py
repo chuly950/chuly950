@@ -401,23 +401,48 @@ def spotify_widget_tracks(user):
         raise ValueError('Unexpected Spotify widget track count')
     return tracks
 
+def spotify_spectrum(x, y, width):
+    # Preserve the supplied spectrum's bar positions and resting heights.
+    source = ElementTree.parse(ASSETS / 'spotify-spectrum.svg').getroot()
+    _, _, source_width, source_height = map(float, source.get('viewBox').split())
+    scale = width / source_width
+    body = f'''<defs><linearGradient id="spotify-spectrum-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="{ACC}"/><stop offset="100%" stop-color="#475522"/></linearGradient></defs>
+    <g transform="translate({x} {y}) scale({scale:.5f})">'''
+    for index, bar in enumerate(source.findall('{http://www.w3.org/2000/svg}rect')):
+        bar_x = float(bar.get('x'))
+        bar_width = float(bar.get('width'))
+        height = float(bar.get('height'))
+        baseline = float(bar.get('y')) + height
+        low = 0.42 + (index % 7) * 0.055
+        peak = min(baseline / height, 1.16 + (index % 5) * 0.075)
+        middle = min(baseline / height, 0.76 + (index % 4) * 0.14)
+        duration = 0.95 + (index % 9) * 0.085
+        delay = (index % 17) * 0.045
+        body += f'''<g transform="translate({bar_x:.3f} {baseline:.3f})">
+          <rect x="0" y="{-height:.3f}" width="{bar_width:.3f}" height="{height:.3f}" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 {low:.3f};1 {peak:.3f};1 {middle:.3f};1 1" keyTimes="0;0.23;0.47;0.77;1" begin="{delay:.3f}s" dur="{duration:.3f}s" repeatCount="indefinite"/>
+          </rect></g>'''
+    body += f'<path d="M0 {source_height-1}H{source_width}" stroke="#475522" stroke-width="0.5"/></g>'
+    return body
+
 def render_spotify(tracks):
     body = f'<rect x="18" y="18" width="4" height="24" fill="{ACC}"/>'
     body += '<g font-family="monospace">' + txt(36, 35, 'SPOTIFY / RECENTLY PLAYED', 20, ACC, weight='bold') + '</g>'
     body += txt(738, 34, f'{len(tracks):02d} TRACKS', 12, MUTED, 'end')
-    body += f'<path d="M18 50H725L742 67" fill="none" stroke="{BORDER}" stroke-width="1.5"/>'
+    body += f'<path d="M18 50H725L738 58" fill="none" stroke="{BORDER}" stroke-width="1.5"/>'
+    body += spotify_spectrum(18, 60, 724)
     clip_height = max(50, 54 * len(tracks))
-    body += f'<defs><clipPath id="song-text"><rect x="65" y="60" width="665" height="{clip_height}"/></clipPath></defs>'
+    body += f'<defs><clipPath id="song-text"><rect x="65" y="124" width="665" height="{clip_height}"/></clipPath></defs>'
     for i, (name, artists) in enumerate(tracks):
-        y = 83 + i * 54
+        y = 147 + i * 54
         body += f'<rect x="18" y="{y-21}" width="34" height="34" rx="2" fill="#202830" stroke="{BORDER}"/>'
         body += '<g font-family="monospace">' + txt(35, y, f'{i+1:02d}', 14, ACC, 'middle', 'bold') + '</g>'
         body += '<g clip-path="url(#song-text)">' + txt(65, y-2, short(name, 65), 16, FG, weight='bold') + txt(65, y+16, short(artists, 85), 13, MUTED) + '</g>'
         if i < len(tracks) - 1:
             body += f'<path d="M65 {y+25}H742" stroke="{BORDER}" stroke-width="1"/>'
     if not tracks:
-        body += txt(18, 81, 'No recent tracks returned.', 13, MUTED)
-    card('spotify.svg', max(100, 67 + 54 * len(tracks)), body, 760)
+        body += txt(18, 145, 'No recent tracks returned.', 13, MUTED)
+    card('spotify.svg', max(164, 131 + 54 * len(tracks)), body, 760)
 
 def update_spotify():
     cid, secret, refresh = (os.environ.get(k) for k in ['SPOTIFY_CLIENT_ID', 'SPOTIFY_CLIENT_SECRET', 'SPOTIFY_REFRESH_TOKEN'])

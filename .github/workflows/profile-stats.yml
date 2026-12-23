@@ -7,6 +7,7 @@ on:
     paths:
       - '.github/workflows/profile-stats.yml'
       - '.github/scripts/update_profile.py'
+      - 'assets/spotify-spectrum.svg'
 permissions:
   contents: write
 concurrency:

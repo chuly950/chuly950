@@ -1,1 +1,347 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="337" viewBox="0 0 760 337" font-family="Arial, sans-serif"><rect x="1" y="1" width="758" height="335" rx="5" fill="#10151e" stroke="#343b3f"/><rect x="18" y="18" width="4" height="24" fill="#dafa00"/><g font-family="monospace"><text x="36" y="35" font-size="20" fill="#dafa00" text-anchor="start" font-weight="bold">SPOTIFY / RECENTLY PLAYED</text></g><text x="738" y="34" font-size="12" fill="#9ba6b2" text-anchor="end" font-weight="normal">05 TRACKS</text><path d="M18 50H725L742 67" fill="none" stroke="#343b3f" stroke-width="1.5"/><defs><clipPath id="song-text"><rect x="65" y="60" width="665" height="270"/></clipPath></defs><rect x="18" y="62" width="34" height="34" rx="2" fill="#202830" stroke="#343b3f"/><g font-family="monospace"><text x="35" y="83" font-size="14" fill="#dafa00" text-anchor="middle" font-weight="bold">01</text></g><g clip-path="url(#song-text)"><text x="65" y="81" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="bold">On My Way to Hell</text><text x="65" y="99" font-size="13" fill="#9ba6b2" text-anchor="start" font-weight="normal">Połoz, Tinnitus</text></g><path d="M65 108H742" stroke="#343b3f" stroke-width="1"/><rect x="18" y="116" width="34" height="34" rx="2" fill="#202830" stroke="#343b3f"/><g font-family="monospace"><text x="35" y="137" font-size="14" fill="#dafa00" text-anchor="middle" font-weight="bold">02</text></g><g clip-path="url(#song-text)"><text x="65" y="135" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="bold">Who's Ready for Tomorrow</text><text x="65" y="153" font-size="13" fill="#9ba6b2" text-anchor="start" font-weight="normal">RAT BOY, IBDY</text></g><path d="M65 162H742" stroke="#343b3f" stroke-width="1"/><rect x="18" y="170" width="34" height="34" rx="2" fill="#202830" stroke="#343b3f"/><g font-family="monospace"><text x="35" y="191" font-size="14" fill="#dafa00" text-anchor="middle" font-weight="bold">03</text></g><g clip-path="url(#song-text)"><text x="65" y="189" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="bold">Let You Down</text><text x="65" y="207" font-size="13" fill="#9ba6b2" text-anchor="start" font-weight="normal">Dawid Podsiadło</text></g><path d="M65 216H742" stroke="#343b3f" stroke-width="1"/><rect x="18" y="224" width="34" height="34" rx="2" fill="#202830" stroke="#343b3f"/><g font-family="monospace"><text x="35" y="245" font-size="14" fill="#dafa00" text-anchor="middle" font-weight="bold">04</text></g><g clip-path="url(#song-text)"><text x="65" y="243" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="bold">This fffire - New Version</text><text x="65" y="261" font-size="13" fill="#9ba6b2" text-anchor="start" font-weight="normal">Franz Ferdinand</text></g><path d="M65 270H742" stroke="#343b3f" stroke-width="1"/><rect x="18" y="278" width="34" height="34" rx="2" fill="#202830" stroke="#343b3f"/><g font-family="monospace"><text x="35" y="299" font-size="14" fill="#dafa00" text-anchor="middle" font-weight="bold">05</text></g><g clip-path="url(#song-text)"><text x="65" y="297" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="bold">The Sacred And The Profane</text><text x="65" y="315" font-size="13" fill="#9ba6b2" text-anchor="start" font-weight="normal">Paul Leonard-Morgan</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="401" viewBox="0 0 760 401" font-family="Arial, sans-serif"><rect x="1" y="1" width="758" height="399" rx="5" fill="#10151e" stroke="#343b3f"/><rect x="18" y="18" width="4" height="24" fill="#dafa00"/><g font-family="monospace"><text x="36" y="35" font-size="20" fill="#dafa00" text-anchor="start" font-weight="bold">SPOTIFY / RECENTLY PLAYED</text></g><text x="738" y="34" font-size="12" fill="#9ba6b2" text-anchor="end" font-weight="normal">05 TRACKS</text><path d="M18 50H725L738 58" fill="none" stroke="#343b3f" stroke-width="1.5"/><defs><linearGradient id="spotify-spectrum-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#dafa00"/><stop offset="100%" stop-color="#475522"/></linearGradient></defs>
+    <g transform="translate(18 60) scale(2.06857)"><g transform="translate(0.000 25.000)">
+          <rect x="0" y="-7.691" width="1.500" height="7.691" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.160;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.000s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(3.040 25.000)">
+          <rect x="0" y="-14.061" width="1.500" height="14.061" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.235;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.045s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(6.080 25.000)">
+          <rect x="0" y="-4.099" width="1.500" height="4.099" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.310;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.090s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(9.120 25.000)">
+          <rect x="0" y="-4.943" width="1.500" height="4.943" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.385;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.135s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(12.160 25.000)">
+          <rect x="0" y="-2.844" width="1.500" height="2.844" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.460;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.180s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(15.200 25.000)">
+          <rect x="0" y="-3.915" width="1.500" height="3.915" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.160;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.225s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(18.240 25.000)">
+          <rect x="0" y="-11.937" width="1.500" height="11.937" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.235;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.270s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(21.280 25.000)">
+          <rect x="0" y="-5.968" width="1.500" height="5.968" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.310;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.315s" dur="1.545s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(24.320 25.000)">
+          <rect x="0" y="-15.993" width="1.500" height="15.993" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.385;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.360s" dur="1.630s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(27.360 25.000)">
+          <rect x="0" y="-17.705" width="1.500" height="17.705" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.412;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.405s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(30.400 25.000)">
+          <rect x="0" y="-8.721" width="1.500" height="8.721" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.160;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.450s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(33.440 25.000)">
+          <rect x="0" y="-23.970" width="1.500" height="23.970" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.043;1 1.043;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.495s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(36.480 25.000)">
+          <rect x="0" y="-8.764" width="1.500" height="8.764" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.310;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.540s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(39.520 25.000)">
+          <rect x="0" y="-18.516" width="1.500" height="18.516" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.350;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.585s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(42.560 25.000)">
+          <rect x="0" y="-17.041" width="1.500" height="17.041" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.460;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.630s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(45.600 25.000)">
+          <rect x="0" y="-6.535" width="1.500" height="6.535" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.160;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.675s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(48.640 25.000)">
+          <rect x="0" y="-13.920" width="1.500" height="13.920" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.235;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.720s" dur="1.545s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(51.680 25.000)">
+          <rect x="0" y="-4.617" width="1.500" height="4.617" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.310;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.000s" dur="1.630s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(54.720 25.000)">
+          <rect x="0" y="-4.643" width="1.500" height="4.643" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.385;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.045s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(57.760 25.000)">
+          <rect x="0" y="-3.045" width="1.500" height="3.045" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.460;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.090s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(60.800 25.000)">
+          <rect x="0" y="-3.557" width="1.500" height="3.557" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.160;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.135s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(63.840 25.000)">
+          <rect x="0" y="-12.094" width="1.500" height="12.094" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.235;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.180s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(66.880 25.000)">
+          <rect x="0" y="-7.008" width="1.500" height="7.008" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.310;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.225s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(69.920 25.000)">
+          <rect x="0" y="-15.303" width="1.500" height="15.303" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.385;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.270s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(72.960 25.000)">
+          <rect x="0" y="-18.616" width="1.500" height="18.616" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.343;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.315s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(76.000 25.000)">
+          <rect x="0" y="-7.189" width="1.500" height="7.189" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.160;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.360s" dur="1.545s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(79.040 25.000)">
+          <rect x="0" y="-23.921" width="1.500" height="23.921" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.045;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.405s" dur="1.630s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(82.080 25.000)">
+          <rect x="0" y="-10.294" width="1.500" height="10.294" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.310;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.450s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(85.120 25.000)">
+          <rect x="0" y="-17.496" width="1.500" height="17.496" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.385;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.495s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(88.160 25.000)">
+          <rect x="0" y="-17.716" width="1.500" height="17.716" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.411;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.540s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(91.200 25.000)">
+          <rect x="0" y="-5.371" width="1.500" height="5.371" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.160;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.585s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(94.240 25.000)">
+          <rect x="0" y="-13.710" width="1.500" height="13.710" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.235;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.630s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(97.280 25.000)">
+          <rect x="0" y="-5.095" width="1.500" height="5.095" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.310;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.675s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(100.320 25.000)">
+          <rect x="0" y="-4.344" width="1.500" height="4.344" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.385;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.720s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(103.360 25.000)">
+          <rect x="0" y="-3.256" width="1.500" height="3.256" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.460;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.000s" dur="1.545s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(106.400 25.000)">
+          <rect x="0" y="-3.164" width="1.500" height="3.164" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.160;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.045s" dur="1.630s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(109.440 25.000)">
+          <rect x="0" y="-12.191" width="1.500" height="12.191" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.235;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.090s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(112.480 25.000)">
+          <rect x="0" y="-8.040" width="1.500" height="8.040" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.310;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.135s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(115.520 25.000)">
+          <rect x="0" y="-14.524" width="1.500" height="14.524" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.385;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.180s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(118.560 25.000)">
+          <rect x="0" y="-19.438" width="1.500" height="19.438" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.286;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.225s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(121.600 25.000)">
+          <rect x="0" y="-5.621" width="1.500" height="5.621" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.160;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.270s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(124.640 25.000)">
+          <rect x="0" y="-23.744" width="1.500" height="23.744" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.053;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.315s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(127.680 25.000)">
+          <rect x="0" y="-11.771" width="1.500" height="11.771" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.310;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.360s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(130.720 25.000)">
+          <rect x="0" y="-16.394" width="1.500" height="16.394" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.385;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.405s" dur="1.545s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(133.760 25.000)">
+          <rect x="0" y="-18.291" width="1.500" height="18.291" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.367;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.450s" dur="1.630s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(136.800 25.000)">
+          <rect x="0" y="-4.208" width="1.500" height="4.208" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.160;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.495s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(139.840 25.000)">
+          <rect x="0" y="-13.435" width="1.500" height="13.435" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.235;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.540s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(142.880 25.000)">
+          <rect x="0" y="-5.532" width="1.500" height="5.532" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.310;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.585s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(145.920 25.000)">
+          <rect x="0" y="-4.051" width="1.500" height="4.051" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.385;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.630s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(148.960 25.000)">
+          <rect x="0" y="-3.473" width="1.500" height="3.473" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.460;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.675s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(152.000 25.000)">
+          <rect x="0" y="-2.738" width="1.500" height="2.738" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.160;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.720s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(155.040 25.000)">
+          <rect x="0" y="-12.226" width="1.500" height="12.226" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.235;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.000s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(158.080 25.000)">
+          <rect x="0" y="-9.056" width="1.500" height="9.056" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.310;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.045s" dur="1.545s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(161.120 25.000)">
+          <rect x="0" y="-13.661" width="1.500" height="13.661" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.385;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.090s" dur="1.630s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(164.160 25.000)">
+          <rect x="0" y="-20.165" width="1.500" height="20.165" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.240;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.135s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(167.200 25.000)">
+          <rect x="0" y="-4.025" width="1.500" height="4.025" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.160;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.180s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(170.240 25.000)">
+          <rect x="0" y="-23.441" width="1.500" height="23.441" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.067;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.225s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(173.280 25.000)">
+          <rect x="0" y="-13.188" width="1.500" height="13.188" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.310;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.270s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(176.320 25.000)">
+          <rect x="0" y="-15.215" width="1.500" height="15.215" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.385;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.315s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(179.360 25.000)">
+          <rect x="0" y="-18.765" width="1.500" height="18.765" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.332;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.360s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(182.400 25.000)">
+          <rect x="0" y="-3.051" width="1.500" height="3.051" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.160;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.405s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(185.440 25.000)">
+          <rect x="0" y="-13.098" width="1.500" height="13.098" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.235;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.450s" dur="1.545s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(188.480 25.000)">
+          <rect x="0" y="-5.924" width="1.500" height="5.924" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.310;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.495s" dur="1.630s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(191.520 25.000)">
+          <rect x="0" y="-3.766" width="1.500" height="3.766" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.385;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.540s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(194.560 25.000)">
+          <rect x="0" y="-3.694" width="1.500" height="3.694" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.460;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.585s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(197.600 25.000)">
+          <rect x="0" y="-2.281" width="1.500" height="2.281" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.160;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.630s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(200.640 25.000)">
+          <rect x="0" y="-12.197" width="1.500" height="12.197" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.235;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.675s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(203.680 25.000)">
+          <rect x="0" y="-10.049" width="1.500" height="10.049" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.310;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.720s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(206.720 25.000)">
+          <rect x="0" y="-12.718" width="1.500" height="12.718" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.385;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.000s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(209.760 25.000)">
+          <rect x="0" y="-20.791" width="1.500" height="20.791" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.202;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.045s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(212.800 25.000)">
+          <rect x="0" y="-2.410" width="1.500" height="2.410" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.160;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.090s" dur="1.545s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(215.840 25.000)">
+          <rect x="0" y="-23.014" width="1.500" height="23.014" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.086;1 1.086;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.135s" dur="1.630s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(218.880 25.000)">
+          <rect x="0" y="-14.536" width="1.500" height="14.536" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.310;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.180s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(221.920 25.000)">
+          <rect x="0" y="-13.968" width="1.500" height="13.968" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.385;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.225s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(224.960 25.000)">
+          <rect x="0" y="-19.135" width="1.500" height="19.135" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.306;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.270s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(228.000 25.000)">
+          <rect x="0" y="-2.091" width="1.500" height="2.091" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.160;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.315s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(231.040 25.000)">
+          <rect x="0" y="-12.702" width="1.500" height="12.702" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.235;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.360s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(234.080 25.000)">
+          <rect x="0" y="-6.272" width="1.500" height="6.272" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.310;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.405s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(237.120 25.000)">
+          <rect x="0" y="-3.492" width="1.500" height="3.492" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.385;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.450s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(240.160 25.000)">
+          <rect x="0" y="-3.914" width="1.500" height="3.914" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.460;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.495s" dur="1.545s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(243.200 25.000)">
+          <rect x="0" y="-2.204" width="1.500" height="2.204" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.160;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.540s" dur="1.630s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(246.240 25.000)">
+          <rect x="0" y="-12.103" width="1.500" height="12.103" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.235;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.585s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(249.280 25.000)">
+          <rect x="0" y="-11.014" width="1.500" height="11.014" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.310;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.630s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(252.320 25.000)">
+          <rect x="0" y="-11.699" width="1.500" height="11.699" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.385;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.675s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(255.360 25.000)">
+          <rect x="0" y="-21.312" width="1.500" height="21.312" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.173;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.720s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(258.400 25.000)">
+          <rect x="0" y="-3.213" width="1.500" height="3.213" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.160;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.000s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(261.440 25.000)">
+          <rect x="0" y="-22.464" width="1.500" height="22.464" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.113;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.045s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(264.480 25.000)">
+          <rect x="0" y="-15.806" width="1.500" height="15.806" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.310;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.090s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(267.520 25.000)">
+          <rect x="0" y="-12.660" width="1.500" height="12.660" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.385;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.135s" dur="1.545s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(270.560 25.000)">
+          <rect x="0" y="-19.402" width="1.500" height="19.402" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.289;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.180s" dur="1.630s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(273.600 25.000)">
+          <rect x="0" y="-3.212" width="1.500" height="3.212" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.160;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.225s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(276.640 25.000)">
+          <rect x="0" y="-12.252" width="1.500" height="12.252" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.235;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.270s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(279.680 25.000)">
+          <rect x="0" y="-6.574" width="1.500" height="6.574" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.310;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.315s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(282.720 25.000)">
+          <rect x="0" y="-3.232" width="1.500" height="3.232" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.385;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.360s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(285.760 25.000)">
+          <rect x="0" y="-4.132" width="1.500" height="4.132" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.460;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.405s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(288.800 25.000)">
+          <rect x="0" y="-2.715" width="1.500" height="2.715" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.160;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.450s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(291.840 25.000)">
+          <rect x="0" y="-11.941" width="1.500" height="11.941" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.235;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.495s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(294.880 25.000)">
+          <rect x="0" y="-11.942" width="1.500" height="11.942" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.310;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.540s" dur="1.545s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(297.920 25.000)">
+          <rect x="0" y="-10.610" width="1.500" height="10.610" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.385;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.585s" dur="1.630s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(300.960 25.000)">
+          <rect x="0" y="-21.724" width="1.500" height="21.724" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.151;1 1.151;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.630s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(304.000 25.000)">
+          <rect x="0" y="-4.835" width="1.500" height="4.835" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.160;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.675s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(307.040 25.000)">
+          <rect x="0" y="-21.797" width="1.500" height="21.797" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.147;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.720s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(310.080 25.000)">
+          <rect x="0" y="-16.992" width="1.500" height="16.992" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.310;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.000s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(313.120 25.000)">
+          <rect x="0" y="-11.300" width="1.500" height="11.300" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.385;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.045s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(316.160 25.000)">
+          <rect x="0" y="-19.564" width="1.500" height="19.564" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.278;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.090s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(319.200 25.000)">
+          <rect x="0" y="-4.306" width="1.500" height="4.306" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.160;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.135s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(322.240 25.000)">
+          <rect x="0" y="-11.752" width="1.500" height="11.752" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.235;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.180s" dur="1.545s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(325.280 25.000)">
+          <rect x="0" y="-6.829" width="1.500" height="6.829" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.310;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.225s" dur="1.630s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(328.320 25.000)">
+          <rect x="0" y="-2.989" width="1.500" height="2.989" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.585;1 1.385;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.270s" dur="0.950s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(331.360 25.000)">
+          <rect x="0" y="-4.342" width="1.500" height="4.342" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.640;1 1.460;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.315s" dur="1.035s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(334.400 25.000)">
+          <rect x="0" y="-3.248" width="1.500" height="3.248" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.695;1 1.160;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.360s" dur="1.120s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(337.440 25.000)">
+          <rect x="0" y="-11.712" width="1.500" height="11.712" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.750;1 1.235;1 1.180;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.405s" dur="1.205s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(340.480 25.000)">
+          <rect x="0" y="-12.829" width="1.500" height="12.829" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.420;1 1.310;1 0.760;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.450s" dur="1.290s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(343.520 25.000)">
+          <rect x="0" y="-9.457" width="1.500" height="9.457" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.475;1 1.385;1 0.900;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.495s" dur="1.375s" repeatCount="indefinite"/>
+          </rect></g><g transform="translate(346.560 25.000)">
+          <rect x="0" y="-22.024" width="1.500" height="22.024" fill="url(#spotify-spectrum-fill)">
+            <animateTransform attributeName="transform" type="scale" values="1 1;1 0.530;1 1.135;1 1.040;1 1" keyTimes="0;0.23;0.47;0.77;1" begin="0.540s" dur="1.460s" repeatCount="indefinite"/>
+          </rect></g><path d="M0 26.0H350.0" stroke="#475522" stroke-width="0.5"/></g><defs><clipPath id="song-text"><rect x="65" y="124" width="665" height="270"/></clipPath></defs><rect x="18" y="126" width="34" height="34" rx="2" fill="#202830" stroke="#343b3f"/><g font-family="monospace"><text x="35" y="147" font-size="14" fill="#dafa00" text-anchor="middle" font-weight="bold">01</text></g><g clip-path="url(#song-text)"><text x="65" y="145" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="bold">John Wick Mode</text><text x="65" y="163" font-size="13" fill="#9ba6b2" text-anchor="start" font-weight="normal">Le Castle Vania</text></g><path d="M65 172H742" stroke="#343b3f" stroke-width="1"/><rect x="18" y="180" width="34" height="34" rx="2" fill="#202830" stroke="#343b3f"/><g font-family="monospace"><text x="35" y="201" font-size="14" fill="#dafa00" text-anchor="middle" font-weight="bold">02</text></g><g clip-path="url(#song-text)"><text x="65" y="199" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="bold">On My Way to Hell</text><text x="65" y="217" font-size="13" fill="#9ba6b2" text-anchor="start" font-weight="normal">Połoz, Tinnitus</text></g><path d="M65 226H742" stroke="#343b3f" stroke-width="1"/><rect x="18" y="234" width="34" height="34" rx="2" fill="#202830" stroke="#343b3f"/><g font-family="monospace"><text x="35" y="255" font-size="14" fill="#dafa00" text-anchor="middle" font-weight="bold">03</text></g><g clip-path="url(#song-text)"><text x="65" y="253" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="bold">Who's Ready for Tomorrow</text><text x="65" y="271" font-size="13" fill="#9ba6b2" text-anchor="start" font-weight="normal">RAT BOY, IBDY</text></g><path d="M65 280H742" stroke="#343b3f" stroke-width="1"/><rect x="18" y="288" width="34" height="34" rx="2" fill="#202830" stroke="#343b3f"/><g font-family="monospace"><text x="35" y="309" font-size="14" fill="#dafa00" text-anchor="middle" font-weight="bold">04</text></g><g clip-path="url(#song-text)"><text x="65" y="307" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="bold">Let You Down</text><text x="65" y="325" font-size="13" fill="#9ba6b2" text-anchor="start" font-weight="normal">Dawid Podsiadło</text></g><path d="M65 334H742" stroke="#343b3f" stroke-width="1"/><rect x="18" y="342" width="34" height="34" rx="2" fill="#202830" stroke="#343b3f"/><g font-family="monospace"><text x="35" y="363" font-size="14" fill="#dafa00" text-anchor="middle" font-weight="bold">05</text></g><g clip-path="url(#song-text)"><text x="65" y="361" font-size="16" fill="#e6edf3" text-anchor="start" font-weight="bold">This fffire - New Version</text><text x="65" y="379" font-size="13" fill="#9ba6b2" text-anchor="start" font-weight="normal">Franz Ferdinand</text></g></svg>
