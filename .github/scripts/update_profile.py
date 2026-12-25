@@ -1,5 +1,6 @@
-import base64, datetime as dt, json, math, os, sys, urllib.error, urllib.parse, urllib.request
+import base64, datetime as dt, json, math, os, re, sys, urllib.error, urllib.parse, urllib.request
 from collections import Counter
+from dataclasses import dataclass, field
 from pathlib import Path
 from xml.etree import ElementTree
 from xml.sax.saxutils import escape
@@ -367,12 +368,80 @@ def render_dashboard(login, metrics, featured, counts, language_entries, today=T
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="583" viewBox="0 0 1000 583" font-family="Arial, sans-serif" role="img"><title>{escape(login)} GitHub statistics and network analytics</title>{body}</svg>\n'
     save_svg('github-dashboard.svg', svg)
 
-def spotify_widget_tracks(user):
-    # Read the song titles and artists from the already-authorized public widget.
+@dataclass
+class SpotifyTrack:
+    name: str
+    artists: str
+    cover: str | None = None
+    duration_ms: int | None = None
+    url: str | None = None
+
+@dataclass
+class SpotifyPlayback:
+    recent: list[SpotifyTrack]
+    current: SpotifyTrack | None = None
+    progress_ms: int | None = None
+    captured_at: dt.datetime = field(default_factory=lambda: dt.datetime.now(dt.timezone.utc))
+
+def spotify_cover_uri(value):
+    if value and len(value) <= 1_400_000 and re.fullmatch(r'data:image/(?:jpeg|png|webp);base64,[A-Za-z0-9+/=]+', value):
+        return value
+    return None
+
+def spotify_track_url(value):
+    if value and re.fullmatch(r'https://open\.spotify\.com/track/[A-Za-z0-9]+', value):
+        return value
+    return None
+
+def spotify_widget_progress(root):
+    ns = '{http://www.w3.org/2000/svg}'
+    progress_class = next((rect.get('class') for rect in root.iter(ns+'rect') if rect.get('class', '').endswith('-pf')), None)
+    if not progress_class:
+        return None, None
+    css = ' '.join(style.text or '' for style in root.iter(ns+'style'))
+    rule = re.search(r'\.' + re.escape(progress_class) + r'\{([^{}]+)\}', css)
+    if not rule:
+        return None, None
+    fraction = re.search(r'transform:scaleX\(([\d.]+)\)', rule.group(1))
+    remaining = re.search(r'animation:[^;]+?\s(\d+(?:\.\d+)?)ms\s', rule.group(1))
+    if not fraction:
+        return None, None
+    fraction = float(fraction.group(1))
+    if not 0 <= fraction <= 1:
+        return None, None
+    # The connected widget uses the remaining playback time and the fraction
+    # already played to animate its own progress bar.
+    duration = None
+    if remaining and fraction < 1 and float(remaining.group(1)) > 0:
+        duration = round(float(remaining.group(1)) / (1 - fraction))
+    return fraction, duration
+
+def spotify_embed_duration(track_url):
+    # The public Spotify player includes the exact track duration even when
+    # the connected widget only exposes a playback fraction.
+    if not track_url:
+        return None
+    track_id = track_url.rsplit('/', 1)[-1]
+    try:
+        request = urllib.request.Request('https://open.spotify.com/embed/track/' + track_id, headers={'User-Agent': 'Mozilla/5.0', 'Accept': 'text/html'})
+        with urllib.request.urlopen(request, timeout=15) as response:
+            html = response.read(500_000).decode('utf-8', errors='replace')
+        embedded = re.search(r'<script[^>]*\bid="__NEXT_DATA__"[^>]*>(.*?)</script>', html, re.S)
+        if embedded:
+            entity = json.loads(embedded.group(1))['props']['pageProps']['state']['data']['entity']
+            duration = entity.get('duration')
+            if entity.get('id') == track_id and isinstance(duration, int) and duration > 0:
+                return duration
+    except (OSError, ValueError, KeyError, TypeError):
+        pass
+    return None
+
+def spotify_widget_playback(user):
+    # The connected widget supplies cover thumbnails, track links and playback.
     query = urllib.parse.urlencode({
-        'user': user, 'count': 5, 'unique': 1, 'width': 1000,
-        'art': 0, 'profile': 'off', 'time': 0, 'now_playing': 0,
-        'explicit': 0, 'duration': 0, 'album': 0,
+        'user': user, 'count': 6, 'unique': 1, 'width': 1000,
+        'art': 1, 'profile': 'off', 'time': 0, 'now_playing': 1,
+        'progress': 1, 'explicit': 0, 'duration': 1, 'album': 0,
     })
     url = 'https://spotify-recently-played.jeffreyca.workers.dev/svg?' + query
     request = urllib.request.Request(url, headers={'User-Agent': 'chuly-profile', 'Accept': 'image/svg+xml'})
@@ -380,26 +449,77 @@ def spotify_widget_tracks(user):
         root = ElementTree.fromstring(response.read())
 
     svg_ns = '{http://www.w3.org/2000/svg}'
-    if root.tag != svg_ns + 'svg' or not root.get('aria-label', '').startswith('Last played on Spotify:'):
+    label = root.get('aria-label', '')
+    is_playing = label.startswith('Listening now on Spotify:')
+    if root.tag != svg_ns + 'svg' or not (is_playing or label.startswith('Last played on Spotify:')):
         raise ValueError('Spotify widget did not return recent tracks')
 
-    texts = list(root.iter(svg_ns + 'text'))
+    children = list(root)
     tracks = []
-    for index, title in enumerate(texts):
-        if not title.get('class', '').endswith('-t'):
+    for index, node in enumerate(children):
+        title = next((text for text in node.iter(svg_ns+'text') if text.get('class', '').endswith('-t')), None)
+        if title is None:
             continue
-        # With timestamps and artwork disabled, the artist follows each track title.
-        if index + 1 == len(texts):
+        if index + 1 == len(children) or children[index+1].tag != svg_ns+'text':
             raise ValueError('Missing artist in Spotify widget')
-        artist = texts[index + 1]
+        artist = children[index+1]
         name = ''.join(title.itertext()).strip()
         artists = ''.join(artist.itertext()).strip()
         if not name or not artists or artist.get('class', '').endswith('-t'):
             raise ValueError('Unexpected Spotify widget track layout')
-        tracks.append((name, artists))
-    if not 1 <= len(tracks) <= 5:
+        image = next(children[index-1].iter(svg_ns+'image'), None) if index else None
+        cover = spotify_cover_uri(image.get('href')) if image is not None else None
+        url = next((spotify_track_url(link.get('href')) for link in node.iter(svg_ns+'a') if spotify_track_url(link.get('href'))), None)
+        duration = None
+        if index + 2 < len(children):
+            for text in children[index+2].iter(svg_ns+'text'):
+                match = re.fullmatch(r'(\d+):(\d{2})', ''.join(text.itertext()).strip())
+                if match:
+                    duration = (int(match.group(1)) * 60 + int(match.group(2))) * 1000
+                    break
+        tracks.append(SpotifyTrack(name, artists, cover, duration, url))
+    if not 1 <= len(tracks) <= 6:
         raise ValueError('Unexpected Spotify widget track count')
-    return tracks
+    if is_playing:
+        current = tracks[0]
+        fraction, duration = spotify_widget_progress(root)
+        current.duration_ms = spotify_embed_duration(current.url) or duration or current.duration_ms
+        progress = round(fraction * current.duration_ms) if fraction is not None and current.duration_ms else None
+        return SpotifyPlayback(tracks[1:6], current, progress)
+    return SpotifyPlayback(tracks[:5])
+
+def spotify_api_track(track):
+    cover = None
+    images = (track.get('album') or {}).get('images') or []
+    if images:
+        image = min(images, key=lambda item: ((item.get('width') or 0) < 100, abs((item.get('width') or 0) - 150)))
+        try:
+            url = image['url']
+            if urllib.parse.urlsplit(url).scheme == 'https':
+                request = urllib.request.Request(url, headers={'User-Agent': 'chuly-profile'})
+                with urllib.request.urlopen(request, timeout=15) as response:
+                    mime = response.headers.get_content_type()
+                    data = response.read(1_000_001)
+                    if len(data) <= 1_000_000:
+                        cover = spotify_cover_uri(f'data:{mime};base64,' + base64.b64encode(data).decode('ascii'))
+        except (OSError, ValueError, KeyError):
+            pass
+    return SpotifyTrack(track['name'], ', '.join(artist['name'] for artist in track['artists']), cover, track.get('duration_ms'), spotify_track_url((track.get('external_urls') or {}).get('spotify')))
+
+def spotify_api_playback(access):
+    items = api('https://api.spotify.com/v1/me/player/recently-played?limit=5', access)['items']
+    recent = [spotify_api_track(item['track']) for item in items[:5] if item.get('track')]
+    try:
+        current = api('https://api.spotify.com/v1/me/player/currently-playing', access)
+    except json.JSONDecodeError:
+        current = None  # Spotify returns an empty response when nothing is playing.
+    except urllib.error.HTTPError as error:
+        if error.code not in (403, 404):
+            raise
+        current = None  # Recently played can be authorized independently.
+    if current and current.get('is_playing') and current.get('currently_playing_type') == 'track' and current.get('item'):
+        return SpotifyPlayback(recent, spotify_api_track(current['item']), current.get('progress_ms'))
+    return SpotifyPlayback(recent)
 
 def spotify_spectrum(x, y, width):
     # Preserve the supplied spectrum's bar positions and resting heights.
@@ -425,24 +545,85 @@ def spotify_spectrum(x, y, width):
     body += f'<path d="M0 {source_height-1}H{source_width}" stroke="#475522" stroke-width="0.5"/></g>'
     return body
 
-def render_spotify(tracks):
-    body = f'<rect x="18" y="18" width="4" height="24" fill="{ACC}"/>'
-    body += '<g font-family="monospace">' + txt(36, 35, 'SPOTIFY / RECENTLY PLAYED', 20, ACC, weight='bold') + '</g>'
-    body += txt(738, 34, f'{len(tracks):02d} TRACKS', 12, MUTED, 'end')
-    body += f'<path d="M18 50H725L738 58" fill="none" stroke="{BORDER}" stroke-width="1.5"/>'
-    body += spotify_spectrum(18, 60, 724)
-    clip_height = max(50, 54 * len(tracks))
-    body += f'<defs><clipPath id="song-text"><rect x="65" y="124" width="665" height="{clip_height}"/></clipPath></defs>'
-    for i, (name, artists) in enumerate(tracks):
-        y = 147 + i * 54
-        body += f'<rect x="18" y="{y-21}" width="34" height="34" rx="2" fill="#202830" stroke="{BORDER}"/>'
-        body += '<g font-family="monospace">' + txt(35, y, f'{i+1:02d}', 14, ACC, 'middle', 'bold') + '</g>'
-        body += '<g clip-path="url(#song-text)">' + txt(65, y-2, short(name, 65), 16, FG, weight='bold') + txt(65, y+16, short(artists, 85), 13, MUTED) + '</g>'
-        if i < len(tracks) - 1:
-            body += f'<path d="M65 {y+25}H742" stroke="{BORDER}" stroke-width="1"/>'
-    if not tracks:
-        body += txt(18, 145, 'No recent tracks returned.', 13, MUTED)
-    card('spotify.svg', max(164, 131 + 54 * len(tracks)), body, 760)
+def spotify_clock(milliseconds):
+    seconds = max(0, milliseconds) // 1000
+    return f'{seconds // 60:02d}:{seconds % 60:02d}'
+
+def spotify_artwork(track, x, y, size, identifier, radius=4):
+    body = f'<rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{radius}" fill="#202830" stroke="{BORDER}"/>'
+    if track.cover:
+        body += f'<defs><clipPath id="{identifier}"><rect x="{x}" y="{y}" width="{size}" height="{size}" rx="{radius}"/></clipPath></defs>'
+        body += f'<image x="{x}" y="{y}" width="{size}" height="{size}" href="{track.cover}" clip-path="url(#{identifier})" preserveAspectRatio="xMidYMid slice"/>'
+    else:
+        body += txt(x+size/2, y+size*0.67, '♪', int(size*0.5), MUTED, 'middle')
+    return body
+
+def spotify_track_link(track, body):
+    if track.url:
+        return f'<a href="{track.url}" target="_blank" rel="noopener noreferrer">{body}</a>'
+    return body
+
+def render_spotify(playback):
+    recent = playback.recent[:5]
+    hero = playback.current or (recent[0] if recent else None)
+    if hero is None:
+        body = dashboard_heading(20, 34, 'SPOTIFY / RECENTLY PLAYED', 17)
+        body += spotify_spectrum(20, 55, 960)
+        body += txt(20, 160, 'No recent tracks returned.', 16, MUTED)
+        card('spotify.svg', 185, body, 1000)
+        return
+
+    header = 'SPOTIFY / NOW PLAYING' if playback.current else 'SPOTIFY / LAST PLAYED'
+    body = dashboard_heading(20, 35, header, 17)
+    captured = playback.captured_at.strftime('%H:%M UTC')
+    status = 'LIVE AT ' + captured if playback.current else 'UPDATED ' + captured
+    body += '<g font-family="monospace">' + txt(980, 35, status, 12, ACC if playback.current else MUTED, 'end') + '</g>'
+    if playback.current:
+        for index, height in enumerate((10, 18, 12, 23, 15, 20, 9)):
+            body += f'<g transform="translate({765+index*6} 38)"><rect y="{-height}" width="3" height="{height}" fill="{ACC}"><animateTransform attributeName="transform" type="scale" values="1 1;1 0.4;1 1" dur="{0.65+index*0.08:.2f}s" repeatCount="indefinite"/></rect></g>'
+    body += f'<defs><clipPath id="spotify-hero-copy"><rect x="132" y="55" width="845" height="65"/></clipPath></defs>'
+    hero_content = spotify_artwork(hero, 20, 72, 94, 'spotify-cover-main')
+    hero_content += '<g clip-path="url(#spotify-hero-copy)">' + txt(132, 80, short(hero.name, 74), 22, FG, weight='bold')
+    hero_content += txt(132, 108, short(hero.artists, 90), 17, MUTED) + '</g>'
+    body += spotify_track_link(hero, hero_content)
+    body += spotify_spectrum(132, 119, 848)
+
+    # Display the progress that Spotify reported at the captured time.
+    if playback.current and playback.progress_ms is not None and hero.duration_ms:
+        elapsed = min(max(playback.progress_ms, 0), hero.duration_ms)
+        fraction = elapsed / hero.duration_ms
+        body += txt(20, 210, spotify_clock(elapsed), 14, MUTED)
+        body += f'<rect x="82" y="202" width="833" height="3" rx="1.5" fill="#39482b"/>'
+        body += f'<rect x="82" y="202" width="{833*fraction:.2f}" height="3" rx="1.5" fill="{ACC}"><animate attributeName="width" from="0" to="{833*fraction:.2f}" dur="1s" fill="freeze"/></rect>'
+        body += txt(980, 210, spotify_clock(hero.duration_ms), 14, MUTED, 'end')
+    elif hero.duration_ms:
+        body += txt(20, 210, 'TRACK LENGTH', 12, MUTED)
+        body += txt(980, 210, spotify_clock(hero.duration_ms), 14, MUTED, 'end')
+    body += '<path d="M20 229H942L980 263" stroke="#435332" stroke-width="1.4" fill="none"/>'
+    body += dashboard_heading(20, 263, 'RECENTLY PLAYED', 18)
+    body += txt(947, 263, f'{len(recent):02d} TRACKS', 13, MUTED, 'end')
+    body += f'<defs><clipPath id="spotify-song-copy"><rect x="108" y="277" width="740" height="{max(65,90*len(recent))}"/></clipPath></defs>'
+    for index, track in enumerate(recent):
+        y = 306 + index * 90
+        body += '<g font-family="monospace">' + txt(20, y+6, f'{index+1:02d}', 14, '#84954d') + '</g>'
+        row = spotify_artwork(track, 48, y-25, 42, f'spotify-cover-{index}', radius=8)
+        row += '<g clip-path="url(#spotify-song-copy)">' + txt(108, y-4, short(track.name, 74), 18, FG)
+        row += txt(108, y+21, short(track.artists, 90), 15, MUTED) + '</g>'
+        if track.duration_ms is not None:
+            row += txt(946, y+6, spotify_clock(track.duration_ms), 13, MUTED, 'end')
+        if track.url:
+            row += txt(980, y+6, '↗', 14, '#84954d', 'end')
+        body += spotify_track_link(track, row)
+        if index < len(recent) - 1:
+            body += f'<path d="M20 {y+42}H980" stroke="{BORDER}"/>'
+    if not recent:
+        body += txt(20, 310, 'No recent tracks returned.', 16, MUTED)
+    footer = max(345, 279 + 90 * len(recent))
+    body += f'<path d="M20 {footer}H300l14 13H980" fill="none" stroke="#435332" stroke-width="1.3"/>'
+    for x in (20, 39, 58, 77):
+        body += f'<path d="M{x} {footer+13}l10-13h9l-10 13Z" fill="{ACC}"/>'
+    body += '<g font-family="monospace">' + txt(980, footer+8, 'CHULY_OS / AUDIO LINK · ' + playback.captured_at.strftime('%b %d').upper(), 10, MUTED, 'end') + '</g>'
+    card('spotify.svg', footer+35, body, 1000)
 
 def update_spotify():
     cid, secret, refresh = (os.environ.get(k) for k in ['SPOTIFY_CLIENT_ID', 'SPOTIFY_CLIENT_SECRET', 'SPOTIFY_REFRESH_TOKEN'])
@@ -451,17 +632,14 @@ def update_spotify():
         try:
             auth = base64.b64encode(f'{cid}:{secret}'.encode()).decode()
             access = api('https://accounts.spotify.com/api/token', data=urllib.parse.urlencode({'grant_type': 'refresh_token', 'refresh_token': refresh}).encode(), headers={'Authorization': 'Basic ' + auth, 'Content-Type': 'application/x-www-form-urlencoded'})['access_token']
-            items = api('https://api.spotify.com/v1/me/player/recently-played?limit=5', access)['items']
-            tracks = [(item['track']['name'], ', '.join(artist['name'] for artist in item['track']['artists']))
-                      for item in items[:5] if item.get('track')]
-            render_spotify(tracks)
+            render_spotify(spotify_api_playback(access))
             return
         except Exception as e:
             if not widget_user:
                 raise
             print('::warning::Spotify API: ' + type(e).__name__ + ' (using connected widget)')
     if widget_user:
-        render_spotify(spotify_widget_tracks(widget_user))
+        render_spotify(spotify_widget_playback(widget_user))
 
 def init():
     for name,title in [('github-stats.svg','GitHub statistics'),('github-streak.svg','Contribution streak'),('github-projects.svg','Featured projects')]: pending(name,title,'Waiting for the first successful GitHub update.')

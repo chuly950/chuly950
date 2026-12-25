@@ -38,7 +38,7 @@ Hi! I'm **Chuly**, a student and developer from Bolivia. Passionate about backen
 
 <img src="./assets/section-04.png" width="100%" alt="04 / Radio" />
 
-<p align="center"><a href="https://open.spotify.com/user/chulyfloo"><img src="./assets/spotify.svg" width="85%" alt="Spotify recently played" /></a></p>
+<p align="center"><a href="https://open.spotify.com/user/chulyfloo"><img src="./assets/spotify.svg" width="100%" alt="Spotify playback snapshot and recently played tracks with album artwork" /></a></p>
 
 <img src="./assets/section-05.png" width="100%" alt="05 / Retro terminal" />
 
