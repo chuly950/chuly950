@@ -78,6 +78,64 @@ def streaks(counts,today):
     while counts.get(end,0)>0: current+=1; end-=dt.timedelta(days=1)
     return current,best
 
+def contribution_snake(active, grid_right):
+    left, right = 15, min(880, max(112, grid_right + 13))
+    targets = [(x, y) for x, y in active if left + 24 < x < right - 10]
+    turn_y = max(54, min(122, targets[-1][1])) if targets else 54
+    anchors = [(left + 24, 41.5), *targets, (right, turn_y)]
+    points = [(left, 68)]
+    for start, end in zip(anchors, anchors[1:]):
+        points.append(start)
+        distance = end[0] - start[0]
+        # A gentle weave connects activity points across long, quiet stretches.
+        intervals = max(1, math.ceil(distance / 125))
+        for index in range(1, intervals):
+            fraction = index / intervals
+            x = start[0] + distance * fraction
+            y = start[1] + (end[1] - start[1]) * fraction + (12 if index % 2 else -12)
+            points.append((x, min(129, max(39, y))))
+    points.extend((anchors[-1], (right, 148), (left, 148)))
+    loop_length = sum(math.dist(point, points[index-1]) for index, point in enumerate(points))
+
+    # Each quadratic turn meets the adjoining straight segments tangentially.
+    def inset(point, neighbor):
+        fraction = min(0.45, 18 / math.dist(point, neighbor))
+        return tuple(origin + (target-origin) * fraction for origin, target in zip(point, neighbor))
+
+    turns = [(inset(point, points[index-1]), point, inset(point, points[(index+1) % len(points)]))
+             for index, point in enumerate(points)]
+    start_x, start_y = turns[0][2]
+
+    def coordinate(point):
+        return f'{point[0]-start_x:.2f} {point[1]-start_y:.2f}'
+
+    commands = ['M0 0']
+    for incoming, corner, outgoing in turns[1:] + turns[:1]:
+        commands.append(f'L{coordinate(incoming)} Q{coordinate(corner)} {coordinate(outgoing)}')
+    path = ' '.join(commands) + ' Z'
+    duration = max(6, loop_length / 56)
+    tail_length = min(210, 70_000 / loop_length)
+    route = 'contribution-snake-route'
+    body = f'<g transform="translate({start_x:.2f} {start_y:.2f})" aria-hidden="true"><defs><path id="{route}" d="{path}" pathLength="1000"/></defs>'
+    # Overlapping rounded strokes form one continuous body with a tapered tail.
+    for fraction, width, color, opacity in (
+        (1.00, 12, ACC, 0.09),
+        (1.00, 2.5, '#63813a', 1),
+        (0.83, 4.2, '#839f3b', 1),
+        (0.64, 5.8, '#a9c238', 1),
+        (0.45, 7.0, '#c8e43b', 1),
+        (0.24, 8.2, ACC, 1),
+    ):
+        length = tail_length * fraction
+        body += f'<use href="#{route}" fill="none" stroke="{color}" stroke-width="{width}" stroke-linecap="round" opacity="{opacity}" stroke-dasharray="{length:.3f} {1000-length:.3f}" stroke-dashoffset="{length:.3f}"><animate attributeName="stroke-dashoffset" from="{length:.3f}" to="{length-1000:.3f}" calcMode="linear" dur="{duration:.2f}s" repeatCount="indefinite"/></use>'
+    body += f'''<g>
+      <path d="M8 0h6m0 0 2-2m-2 2 2 2" fill="none" stroke="#efff96" stroke-width="1.1" opacity="0"><animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;0.68;0.72;0.78;1" dur="3.6s" repeatCount="indefinite"/></path>
+      <path d="M-6-4.5C-3-6.4 3-6 6-4.4Q9-2.8 10 0Q9 2.8 6 4.4C3 6-3 6.4-6 4.5Z" fill="{ACC}"/>
+      <circle cx="4" cy="-2.35" r="1.3" fill="{BG}"/><circle cx="4" cy="2.35" r="1.3" fill="{BG}"/>
+      <animateMotion calcMode="paced" rotate="auto" dur="{duration:.2f}s" repeatCount="indefinite"><mpath href="#{route}"/></animateMotion>
+    </g></g>'''
+    return body
+
 def render_calendar(calendar,today=TODAY):
     counts={dt.date.fromisoformat(d['date']):d['contributionCount'] for w in calendar['weeks'] for d in w['contributionDays'] if dt.date.fromisoformat(d['date'])<=today}
     current,best=streaks(counts,today)
@@ -90,18 +148,19 @@ def render_calendar(calendar,today=TODAY):
     weeks=calendar['weeks']; step=min(16,868/max(1,len(weeks))); size=step-3
     active=[]
     for i,w in enumerate(weeks):
+        peak = None
         for d in w['contributionDays']:
             date=dt.date.fromisoformat(d['date']); n=counts.get(date)
             if n is None: continue
             y=(date.weekday()+1)%7; x=16+i*step; yy=35+y*16
             level=0 if not n else min(4,1+int(3*n/max(1,max_count)))
             body+=f'<rect x="{x:.2f}" y="{yy}" width="{size:.2f}" height="13" rx="1" fill="{palette[level]}"/>'
-            if n: active.append((x+size/2,yy+6.5))
-    # Decorative animation follows the real calendar, never fabricates contributions.
+            if n and (peak is None or n > peak[0]):
+                peak = (n, x+size/2, yy+6.5)
+        if peak:
+            active.append(peak[1:])
     if active:
-        a=active[0]; b=active[-1]; points=[a]+[(x,y) for x,y in active[1:]][-24:] if len(active)>1 else [a,(a[0]+.01,a[1])]
-        path='M'+' L'.join(f'{x:.2f} {y:.2f}' for x,y in points)
-        body+=f'<path d="{path}" fill="none" stroke="#8a974d" stroke-width="1" stroke-dasharray="2 4" opacity=".65"/><g transform="translate({a[0]:.2f} {a[1]:.2f})"><path d="M0 0L7 -4A8 8 0 1 0 7 4Z" fill="{ACC}"><animateMotion path="M0 0 '+ ' '.join(f'L{x-a[0]:.2f} {y-a[1]:.2f}' for x,y in points[1:])+'" dur="18s" repeatCount="indefinite"/></path></g>'
+        body += contribution_snake(active, 16 + len(weeks) * step - 3)
     body+=txt(16,164,'Updated '+today.isoformat(),11,MUTED)+txt(884,164,'Less  ▪ ▪ ▪  More',11,MUTED,'end')
     card('github-activity.svg',178,body,900)
     return counts

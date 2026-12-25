@@ -33,7 +33,7 @@ Hi! I'm **Chuly**, a student and developer from Bolivia. Passionate about backen
 
 <img src="./assets/section-03.png" width="100%" alt="03 / Activity" />
 
-<a href="https://github.com/chuly958"><img src="./assets/github-activity.svg" width="100%" alt="Animated contribution calendar" /></a>
+<a href="https://github.com/chuly958"><img src="./assets/github-activity.svg" width="100%" alt="GitHub contribution calendar with an animated neon snake" /></a>
 
 <img src="./assets/section-04.png" width="100%" alt="04 / Radio" />
 
