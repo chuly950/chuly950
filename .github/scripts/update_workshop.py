@@ -1,4 +1,6 @@
 import datetime as dt
+import math
+from dataclasses import dataclass
 import json
 import os
 from random import Random
@@ -45,10 +47,10 @@ def rabbit(walking=False):
         step = ''
         if walking:
             values = ';'.join(f'{angle} 0 -4' for angle in angles)
-            step = f'<animateTransform attributeName="transform" type="rotate" values="{values}" dur=".68s" repeatCount="indefinite"/>'
+            step = f'<animateTransform attributeName="transform" type="rotate" values="{values}" keyTimes="0;.5;1" keySplines=".35 0 .65 1;.35 0 .65 1" calcMode="spline" dur=".68s" repeatCount="indefinite"/>'
         paws += f'<g transform="translate({x} {y})"><g><path d="M-5-4 Q-7 3-3 7H5Q10 6 6 2L4-4Z" fill="#e3cbb1" stroke="#685548" stroke-width="1.5"/>{step}</g></g>'
-    bounce = '<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.6;0 0" dur=".34s" repeatCount="indefinite"/>' if walking else ''
-    ear_sway = '<animateTransform attributeName="transform" type="rotate" values="-3 5 -39;4 5 -39;-3 5 -39" dur=".68s" repeatCount="indefinite"/>' if walking else ''
+    bounce = '<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.2;0 0" keyTimes="0;.5;1" keySplines=".35 0 .65 1;.35 0 .65 1" calcMode="spline" dur=".34s" repeatCount="indefinite"/>' if walking else ''
+    ear_sway = '<animateTransform attributeName="transform" type="rotate" values="-3 5 -39;3 5 -39;-3 5 -39" keyTimes="0;.5;1" keySplines=".28 0 .72 1;.28 0 .72 1" calcMode="spline" dur=".68s" repeatCount="indefinite"/>' if walking else ''
     return f'''<g stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="-4" cy="1" rx="35" ry="4.5" fill="#788a69" opacity=".27"/>
       {paws}
@@ -192,7 +194,7 @@ def coding_station():
     body += f'<g transform="translate({bunny_x:.1f} {bunny_y:.1f}) scale(.76)">{rabbit()}</g>'
     body += '''<g id="typing-paw">
       <path d="M-45 76q6-8 17-7 5-2 6 1-1 4-8 5l-8 5q-5 2-7-4Z" fill="#f4e7d2" stroke="#685548" stroke-width="1.2"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;1.2 -2.2;0 0;1 -1.5;0 0" dur=".84s" repeatCount="indefinite"/>
+      <animateTransform attributeName="transform" type="translate" values="0 0;.7 -1.8;0 0;1 -1.35;0 0" keyTimes="0;.22;.45;.69;1" keySplines=".33 0 .67 1;.33 0 .67 1;.33 0 .67 1;.33 0 .67 1" calcMode="spline" dur="1.04s" repeatCount="indefinite"/>
     </g>'''
     body += iso_block(-5, 108, 16, 13, 1, 11, ('#bb9b78', '#9d8263', '#8c7059'))
     plant_x, plant_y = isometric(4, 115, 11)
@@ -269,168 +271,218 @@ def render_toolbox():
     paper('toolbox', 104, body, 'Toolbox — Python, Rust, Go, Java, JavaScript, PostgreSQL, Linux, Git and n8n')
 
 
-def leafy_crop(x, y, scale):
-    return f'''<g transform="translate({x:.2f} {y:.2f}) scale({scale})" stroke-linejoin="round">
-      <ellipse cy="1.2" rx="7" ry="2.6" fill="#806b53" opacity=".26"/>
-      <path d="M0 0q-8 0-9-6 5-4 9 3-3-7 1-10 5 3 2 10 5-6 9-3-2 6-12 6Z" fill="#7d9367" stroke="#657855" stroke-width="1"/>
-      <path d="M0-1q1-4 1-8m-1 6-5-3m7 4 5-3" fill="none" stroke="#b7c695" stroke-width=".9"/>
-    </g>'''
+@dataclass(frozen=True)
+class Carrot:
+    day: dt.date
+    count: int
+    x: float
+    y: float
 
 
-def raised_bed(x, y, width, depth, seed):
-    body = iso_block(x, y, width, depth, 0, 6, ('#ae8d6e', '#927457', '#80654f'))
-    for row in range(y+8, y+depth-3, 10):
-        body += iso_line([(x+5, row, 6.1), (x+width-5, row, 6.1)], '#967659', .9)
-    rng = Random(seed)
-    for _ in range(30):
-        cx = x + rng.randrange(4, width-3)
-        cy = y + rng.randrange(4, depth-3)
-        body += iso_line([(cx, cy, 6.2), (cx+1.5, cy+1, 6.2)], rng.choice(('#c3a385', '#8f7258', '#bd9876')), .9)
-    return body
+@dataclass
+class GardenVisit:
+    carrot: Carrot
+    action: str
+    facing: int
+    point: tuple[float, float]
+    start: float = 0
+    hold: float = 0
+    travel: float = 0
 
 
-def garden_furniture():
-    body = '<g transform="translate(163 259) scale(.82)" aria-hidden="true">'
-    for x in (0, 45):
-        body += iso_block(x, 4, 5, 13, 0, 14, ('#b49b7c', '#9a8167', '#897761'))
-    body += iso_block(-3, 2, 56, 16, 13, 16, ('#c9ad8d', '#ad9073', '#9a8066'))
-    body += iso_face([(-3, 2, 18), (53, 2, 18), (53, 2, 32), (-3, 2, 32)], '#bc9e7c')
-    body += iso_line([(-2, 2.2, 24), (52, 2.2, 24)], '#92765d', 1)
-    body += iso_line([(1, 2.2, 16), (1, 2.2, 32)], '#8f775e', 2.2)
-    body += iso_line([(49, 2.2, 16), (49, 2.2, 32)], '#8f775e', 2.2)
-    body += '</g><g transform="translate(447 263) scale(.8)" aria-hidden="true">'
-    body += iso_block(0, 0, 34, 22, 0, 13, ('#b2a58b', '#9d8c72', '#8b7c64'))
-    body += iso_face([(4, 4, 13.1), (30, 4, 13.1), (30, 18, 13.1), (4, 18, 13.1)], '#9daea0', '#8a998e')
-    body += iso_line([(8, 8, 13.3), (24, 8, 13.3)], '#cbd7c5', .85)
-    body += '</g>'
-    for x, y, size in ((117, 237, 1.2), (251, 251, 1.35), (419, 269, 1.12), (486, 267, .87), (620, 251, 1.15), (875, 244, 1.08)):
-        body += leafy_crop(x, y, size)
-    # Weathered stakes and scattered stepping stones frame the garden path.
-    body += '<path d="M100 338Q182 365 290 342M101 345Q184 372 291 349" fill="none" stroke="#a59475" stroke-width="1.8"/>'
-    for index in range(8):
-        x = 100 + 27 * index
-        y = 344 + (10 - abs(index - 3.5) * 2.7)
-        body += f'<path d="M{x-2} {y}l-1-18 5-3 2 20Z" fill="#b7a081" stroke="#938066" stroke-width="1.1"/>'
-    for x, y, size in ((212, 293, 7), (247, 301, 9), (306, 311, 6), (359, 299, 9), (473, 316, 7), (516, 300, 11), (585, 315, 7)):
-        body += f'<path d="M{x-size} {y}l{size-1}-4 {size+3} 3-4 4-8 1Z" fill="#b5b99c" stroke="#a0a68b" stroke-width=".7"/>'
-    return body
+def frame_times(frames, duration):
+    return ';'.join(f'{time / duration:.6f}' for time, _ in frames)
 
 
-def harvest_scene(plot_x):
-    # The plot is aligned with the most active contribution week.
-    origin_y = 239
-    carrot_offset_x, carrot_offset_y = isometric(39, 78, 6)
-    carrot_x, carrot_y = plot_x + carrot_offset_x, origin_y + carrot_offset_y
-    stop = carrot_x - 34
-    foot_y = carrot_y + 14
-    cycle = '36s'
-    body = f'<g transform="translate({plot_x:.2f} {origin_y})" aria-hidden="true">'
-    body += raised_bed(7, 5, 61, 38, 16)
-    body += raised_bed(75, 1, 49, 43, 27)
-    body += raised_bed(28, 51, 80, 46, 38)
-    for x, y, size in (
-        (18, 13, .7), (33, 14, .77), (48, 16, .68), (59, 22, .8),
-        (24, 30, .68), (39, 31, .72), (53, 34, .73),
-        (87, 11, .7), (103, 12, .81), (113, 21, .68), (91, 30, .65), (111, 36, .76),
-        (48, 59, .74), (64, 62, .79), (78, 63, .71), (94, 65, .75),
-        (65, 82, .72), (78, 88, .76), (97, 88, .69),
-    ):
-        px, py = isometric(x, y, 6)
-        body += leafy_crop(px, py, size)
-    body += '</g>'
-    body += f'''    <g transform="translate({carrot_x:.2f} {carrot_y:.2f})">
-      <path d="M23 2q0-21 12-21T47 2" fill="none" stroke="#92735b" stroke-width="1.7"/>
-      <defs><clipPath id="carrot-emergence"><rect x="-7" y="-65" width="57" height="68"/></clipPath></defs>
-      <g clip-path="url(#carrot-emergence)">
-        <g id="harvest-carrot">
-          <path d="M-5-4Q1-9 6-3Q7 4-2 15Q-6 9-5-4Z" fill="#d88b60" stroke="#a6684e" stroke-width="1.15"/>
-          <path d="M-2 2l5 1m-5 4 2 1" stroke="#b87956" stroke-width="1.15" stroke-linecap="round"/>
-          <path d="M1-6Q-8-9-6-15Q0-15 2-8Q2-19 7-19Q10-14 4-7Q11-14 13-10Q11-5 1-6Z" fill="#738a61" stroke="#607755" stroke-width="1"/>
-          <animateTransform attributeName="transform" type="translate" values="0 0;0 0;3 -36;19 -45;33 0;33 0" keyTimes="0;.47;.51;.55;.61;1" dur="{cycle}" repeatCount="indefinite"/>
-        </g>
-      </g>
-      <path d="M21-1h28l-4 14H25Z" fill="#cba170" stroke="#967255" stroke-width="1.3"/>
-      <path d="M24 3h23m-22 5h20m-15-8 2 13m7-13-1 13" fill="none" stroke="#ad855f" stroke-width="1.1"/>
-    </g>'''
-    body += f'''<g id="garden-harvester" transform="translate(110 311)" aria-hidden="true">
-      <animateTransform attributeName="transform" type="translate" values="110 311;{stop:.2f} {foot_y:.2f};{stop:.2f} {foot_y:.2f};110 311;110 311" keyTimes="0;.40;.70;.985;1" keySplines=".28 0 .77 1;0 0 1 1;.24 0 .78 1;0 0 1 1" calcMode="spline" dur="{cycle}" repeatCount="indefinite"/>
-      <g transform="scale(.86)">
+def timed_animation(attribute, frames, duration, transform=None):
+    frames = sorted(dict(frames).items())
+    values = ';'.join(str(value) for _, value in frames)
+    splines = ';'.join(['.28 0 .72 1'] * (len(frames) - 1))
+    element = 'animateTransform' if transform else 'animate'
+    extra = f' type="{transform}"' if transform else ''
+    return (f'<{element} attributeName="{attribute}"{extra} values="{values}"'
+            f' keyTimes="{frame_times(frames, duration)}" keySplines="{splines}"'
+            f' calcMode="spline" dur="{duration:.3f}s" repeatCount="indefinite"/>')
+
+
+def route_leg(start, end, direction):
+    # Measure the curved route so the character pauses beside the actual carrot.
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    rise = direction * min(13, 3 + math.hypot(dx, dy) * .12)
+    if start == end:
+        controls = ((start[0] + 6, start[1] + rise), (start[0] - 6, start[1] + rise))
+    else:
+        controls = (
+            (start[0] + dx*.29, min(265, max(131, start[1] + dy*.28 + rise))),
+            (start[0] + dx*.72, min(265, max(131, start[1] + dy*.73 + rise))),
+        )
+    a, b = controls
+    previous = start
+    length = 0
+    for index in range(1, 41):
+        t = index / 40
+        u = 1 - t
+        point = tuple(u**3*p + 3*u*u*t*q + 3*u*t*t*r + t**3*s for p, q, r, s in zip(start, a, b, end))
+        length += math.dist(previous, point)
+        previous = point
+    command = f'C{a[0]:.2f} {a[1]:.2f} {b[0]:.2f} {b[1]:.2f} {end[0]:.2f} {end[1]:.2f}'
+    return command, length
+
+
+def make_tour(carrots):
+    rng = Random(TODAY.toordinal() + sum(carrot.count for carrot in carrots))
+    selected = rng.sample(carrots, k=min(6, len(carrots)))
+    if len(selected) == 1:
+        selected *= 2
+    actions = ['sniff', 'dig'] + [rng.choice(('sniff', 'dig')) for _ in selected[2:]]
+    rng.shuffle(actions)
+    visits = []
+    for index, (carrot, action) in enumerate(zip(selected, actions)):
+        facing = 1 if carrot.x >= selected[index-1].x else -1
+        if carrot.x < 114:
+            facing = -1
+        elif carrot.x > 862:
+            facing = 1
+        point = (carrot.x - facing * 20.5, carrot.y + 17)
+        visits.append(GardenVisit(carrot, action, facing, point, hold=rng.uniform(2.05, 2.55)))
+
+    legs = [route_leg(visit.point, visits[(index+1) % len(visits)].point, rng.choice((-1, 1)))
+            for index, visit in enumerate(visits)]
+    total_path = sum(length for _, length in legs)
+    traveled = 0
+    elapsed = 0
+    waypoints = [(0, 0)]
+    for visit, (_, length) in zip(visits, legs):
+        visit.start = elapsed
+        visit.travel = max(.77, length / 63 + .32)
+        elapsed += visit.hold
+        waypoints.append((elapsed, traveled / total_path))
+        traveled += length
+        elapsed += visit.travel
+        waypoints.append((elapsed, traveled / total_path))
+    x, y = visits[0].point
+    path = f'M{x:.2f} {y:.2f} ' + ' '.join(command for command, _ in legs)
+    return visits, path, waypoints, elapsed
+
+
+def calendar_rabbit(visits, path, waypoints, duration):
+    walk = [(0, 0)]
+    tilt = [(0, '0 9 0')]
+    dig = [(0, 0)]
+    facing = [(0, f'{visits[0].facing} 1')]
+    for index, visit in enumerate(visits):
+        stop = visit.start
+        departure = stop + visit.hold
+        arrival = departure + visit.travel
+        walk.extend(((departure - .14, 0), (departure + .16, 1), (arrival - .18, 1), (arrival, 0)))
+        next_facing = visits[(index+1) % len(visits)].facing
+        if visit.facing != next_facing:
+            facing.extend(((departure - .17, f'{visit.facing} 1'),
+                           (departure + .02, '.07 1'),
+                           (departure + .19, f'{next_facing} 1')))
+        if visit.action == 'sniff':
+            tilt.extend(((stop+.22, '0 9 0'), (stop+.57, '11 9 0'), (stop+.84, '5 9 0'),
+                         (stop+1.11, '10 9 0'), (stop+1.48, '6 9 0'), (departure-.25, '0 9 0')))
+        else:
+            tilt.extend(((stop+.21, '0 9 0'), (stop+.48, '19 9 0'), (stop+.86, '12 9 0'),
+                         (stop+1.15, '23 9 0'), (stop+1.47, '13 9 0'), (departure-.22, '0 9 0')))
+            dig.extend(((stop+.34, 0), (stop+.52, 1), (stop+1.33, 1), (stop+1.58, 0)))
+    walk.append((duration, 0))
+    tilt.append((duration, '0 9 0'))
+    dig.append((duration, 0))
+    facing.append((duration, f'{visits[0].facing} 1'))
+    idle = [(time, 1-value) for time, value in walk]
+    points = ';'.join(f'{point:.6f}' for _, point in waypoints)
+    ease = ';'.join(['0 0 1 1;.24 0 .76 1'] * len(visits))
+    return f'''<g id="calendar-rabbit" aria-hidden="true">
+      <animateMotion path="{path}" keyPoints="{points}" keyTimes="{frame_times(waypoints, duration)}" keySplines="{ease}" calcMode="spline" dur="{duration:.3f}s" repeatCount="indefinite"/>
+      <g transform="scale(.64)">
         <g>
-          <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.06 1;-1 1;-1 1;-.06 1;1 1" keyTimes="0;.665;.683;.70;.985;.995;1" dur="{cycle}" repeatCount="indefinite"/>
+          {timed_animation('transform', facing, duration, 'scale')}
           <g>
-            {rabbit(walking=True)}
-            <animate attributeName="opacity" values="1;0;1;1" keyTimes="0;.40;.70;1" calcMode="discrete" dur="{cycle}" repeatCount="indefinite"/>
-          </g>
-          <g opacity="0">
-            <animate attributeName="opacity" values="0;1;0;0" keyTimes="0;.40;.70;1" calcMode="discrete" dur="{cycle}" repeatCount="indefinite"/>
-            <g>
-              {rabbit()}
-              <path d="M15-16q7-7 21-3l7 2q3 2 0 4l-17 3q-10 2-11-6Z" fill="#f8ecda" stroke="#685548" stroke-width="1.5"/>
-              <animateTransform attributeName="transform" type="rotate" values="0 9 0;0 9 0;24 9 0;24 9 0;-5 9 0;0 9 0;0 9 0" keyTimes="0;.42;.47;.50;.56;.65;1" dur="{cycle}" repeatCount="indefinite"/>
+            {timed_animation('transform', tilt, duration, 'rotate')}
+            <g opacity="0">{rabbit(walking=True)}{timed_animation('opacity', walk, duration)}</g>
+            <g>{rabbit()}{timed_animation('opacity', idle, duration)}</g>
+            <g opacity="0">
+              <path d="M16-15q9-7 20-4l7 3q3 2-1 4l-12 3q-11 3-14-6Z" fill="#f8ecda" stroke="#685548" stroke-width="1.4"/>
+              <animateTransform attributeName="transform" type="translate" values="0 0;3 3;5 0;0 0" keyTimes="0;.31;.62;1" keySplines=".28 0 .72 1;.28 0 .72 1;.28 0 .72 1" calcMode="spline" dur=".46s" repeatCount="indefinite"/>
+              {timed_animation('opacity', dig, duration)}
             </g>
           </g>
         </g>
       </g>
     </g>'''
-    return body
 
 
-def empty_garden_walk():
-    return f'''<g transform="translate(109 311)" aria-hidden="true">
+def carrot_icon(carrot, visits, duration, highest):
+    palette = ('#dbaa83', '#d69a6a', '#c98256', '#b96d46')
+    level = min(3, 3 * carrot.count // highest)
+    dig_reactions = [(0, '0 0'), (duration, '0 0')]
+    scent = [(0, 0), (duration, 0)]
+    soil = [(0, 0), (duration, 0)]
+    for visit in visits:
+        time = visit.start
+        if visit.action == 'dig':
+            dig_reactions.extend(((time+.44, '0 0'), (time+.65, '-1.1 -1.3'), (time+.87, '1 -2.6'),
+                                  (time+1.07, '-.5 -1'), (time+1.39, '0 0')))
+            soil.extend(((time+.42, 0), (time+.65, .85), (time+.91, .42), (time+1.28, 0)))
+        else:
+            scent.extend(((time+.32, 0), (time+.55, .87), (time+.83, .25),
+                          (time+1.07, .7), (time+1.38, 0)))
+    label = 'contribution' if carrot.count == 1 else 'contributions'
+    body = f'''<g transform="translate({carrot.x:.2f} {carrot.y:.2f})" data-contributions="{carrot.count}">
+      <title>{carrot.day.isoformat()} · {carrot.count} {label}</title>
       <g>
-        <g transform="scale(.86)">
-          <g>
-            {rabbit(walking=True)}
-            <animateTransform attributeName="transform" type="scale" values="1 1;1 1;.05 1;-1 1;-1 1;-.05 1;1 1" keyTimes="0;.47;.5;.53;.97;.991;1" dur="34s" repeatCount="indefinite"/>
-          </g>
-        </g>
-        <animateMotion path="M0 0 Q400-8 760 0 Q400-8 0 0" keyPoints="0;.5;1" keyTimes="0;.5;1" keySplines=".24 0 .76 1;.24 0 .76 1" calcMode="spline" dur="34s" repeatCount="indefinite"/>
-      </g>
-    </g>'''
+        <path d="M-4-1Q.5-5 4-2Q4.5.5-3.4 7.3Q-5.3 4-4-1Z" fill="{palette[level]}" stroke="#a56b4b" stroke-width=".7"/>
+        <path d="M-2.8 2.2l2.1.8" fill="none" stroke="#f0c49c" stroke-width=".65" stroke-linecap="round"/>
+        <path d="M.4-3c-4.7-.6-5.4-4.2-2.1-4.1 1.4.3 2.1 1.8 2.5 3.2C.2-8.8 3.6-9.7 4.1-6.6 4.3-5.1 2.8-4.1 2-3.6 4-5 6.3-5.5 6.5-3.8 6-2.3 3.5-2.3.4-3Z" fill="#82986f"/>
+        {timed_animation('transform', dig_reactions, duration, 'translate') if len(dig_reactions) > 2 else ''}
+      </g>'''
+    if len(scent) > 2:
+        body += f'''<g opacity="0">
+          <path d="M0-12q-3-3 0-5m4 4q-2-2 1-4" fill="none" stroke="#8b9b78" stroke-width="1.1" stroke-linecap="round"/>
+          {timed_animation('opacity', scent, duration)}
+        </g>'''
+    if len(soil) > 2:
+        body += f'''<g fill="#af8d6e" opacity="0">
+          <circle cx="-7" cy="1" r="1.4"/><circle cx="7" cy="-1" r="1.3"/><circle cx="-3" cy="-6" r="1"/>
+          {timed_animation('opacity', soil, duration)}
+        </g>'''
+    return body + '</g>'
 
 
 def render_journal(calendar):
     weeks = calendar['weeks']
-    week_totals = [0] * len(weeks)
+    carrots = []
     body = f'''{heading(61, 39, 'Growth journal', 25)}
       {words(62, 66, 'A little progress is still progress.', 16)}
-      <rect x="60" y="81" width="861" height="302" rx="9" fill="#f1eee3" stroke="{LINE}"/>
+      <rect x="60" y="81" width="861" height="204" rx="9" fill="#f3efe5" stroke="{LINE}"/>
       <g font-family="monospace">{words(79, 108, 'CONTRIBUTION GARDEN', 12, INK)}</g>
     '''
-    palette = ('#e3e4d6', '#ccd6bc', '#a8ba92', '#82986f', '#5f7b55')
-    highest = max((day['contributionCount'] for week in weeks for day in week['contributionDays']), default=0)
-    step = min(15.5, 817 / max(1, len(weeks)))
+    step = min(15.55, 817 / max(1, len(weeks)))
     for column, week in enumerate(weeks):
         for day in week['contributionDays']:
             date = dt.date.fromisoformat(day['date'])
             if date > TODAY:
                 continue
             count = day['contributionCount']
-            week_totals[column] += count
-            level = min(4, 1 + 3 * count // highest) if count else 0
-            x = 80 + column * step
-            y = 118 + ((date.weekday() + 1) % 7) * 12
-            body += f'<rect x="{x:.2f}" y="{y}" width="{step-2.4:.2f}" height="9.8" rx="2" fill="{palette[level]}"/>'
-    total = sum(week_totals)
-    body += words(899, 107, f'{total:,} contributions · last year', 12, INK, 'end')
-    body += '''<rect x="72" y="208" width="836" height="166" rx="7" fill="#dce2c8"/>
-      <path d="M73 361q67-37 164-23t199-3q110-19 208-1t263 12v27H73Z" fill="#ccd7b6"/>
-      <path d="M72 270Q166 215 278 240t192-11q104-27 197-8t241-3v-10H72Z" fill="#d3ddbf"/>
-      <path d="M83 320C229 287 385 324 521 303S746 299 893 323" fill="none" stroke="#c2c5a4" stroke-width="12" stroke-linecap="round" opacity=".72"/>
-      <path d="M83 320C229 287 385 324 521 303S746 299 893 323" fill="none" stroke="#d7d4b5" stroke-width="8" stroke-linecap="round"/>'''
-    body += flecks(76, 212, 827, 157, 72, 260)
-    body += garden_furniture()
-    for x, y, color, scale in ((102, 275, '#c8947f', .68), (312, 342, '#c8947f', .67), (537, 252, '#d3ab71', .7), (889, 345, '#c8947f', .65)):
-        body += flower(x, y, color, scale)
-    if total:
-        peak_week = max(range(len(weeks)), key=week_totals.__getitem__)
-        peak_x = 80 + (peak_week + .5) * step
-        plot_x = max(270, min(774, peak_x))
-        body += f'<path d="M{peak_x:.2f} 201Q{peak_x:.2f} 226 {plot_x:.2f} 240" stroke="#889b75" stroke-width="1.15" stroke-dasharray="2 4" opacity=".65" fill="none"/>'
-        body += harvest_scene(plot_x)
+            x = 80 + (column + .5) * step
+            y = 128 + ((date.weekday() + 1) % 7) * 20
+            if count:
+                carrots.append(Carrot(date, count, x, y))
+            else:
+                body += f'<rect x="{x-5.1:.2f}" y="{y-6.5:.2f}" width="10.2" height="13" rx="2.5" fill="#e8e6db"/>'
+    total = sum(carrot.count for carrot in carrots)
+    body += words(900, 107, f'{total:,} contributions · last year', 12, INK, 'end')
+    if carrots:
+        visits, path, waypoints, duration = make_tour(carrots)
+        highest = max(carrot.count for carrot in carrots)
+        for carrot in carrots:
+            body += carrot_icon(carrot, [visit for visit in visits if visit.carrot == carrot], duration, highest)
+        body += calendar_rabbit(visits, path, waypoints, duration)
     else:
-        body += empty_garden_walk()
-    paper('growth-journal', 399, body, 'Growth journal — actual GitHub contributions and a rabbit harvesting carrots')
+        body += f'<g transform="translate(99 269) scale(.64)" aria-hidden="true">{rabbit()}</g>'
+    paper('growth-journal', 307, body, 'Growth journal — carrots mark contribution days and a rabbit sniffs or digs among them')
 
 
 def radio_cover(track, x, y, size, identifier):
