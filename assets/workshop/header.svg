@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="980" height="311" viewBox="0 0 980 311" font-family="system-ui, Segoe UI, sans-serif" role="img">
-      <title>Chuly — Build slowly. Grow steadily.</title>
+      <title>Chuly — A rabbit coding in the garden workshop</title>
       <rect width="980" height="311" fill="#ece6da"/>
       <rect x="17" y="10" width="946" height="317" rx="15" fill="#faf7ef" stroke="#d8ccba"/>
       <path d="M17 52H963" stroke="#d8ccba"/>
@@ -31,9 +31,42 @@
       <path d="M0-15c-5 2-7-4-3-5-1-4 5-5 6-1 4 0 5 5 1 6Z" fill="#d7a69a"/>
       <circle cy="-17.4" r="1.5" fill="#f5ddaa"/>
     </g>
-        <path d="M798 269l32-8 23 6-33 9Z" fill="#d59d83" stroke="#8d6d58" stroke-width="1.1"/>
-        <path d="M800 266l30-8 21 6-32 8Z" fill="#f4e4cb" stroke="#8d6d58" stroke-width="1.1"/>
-        <g transform="translate(755 270) scale(1.13)"><g stroke-linecap="round" stroke-linejoin="round">
+        <g transform="translate(590 82)" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="163" cy="188" rx="147" ry="15" fill="#879578" opacity=".25"/>
+      <path d="M35 58L156 18L297 58V171L276 190H35Z" fill="#dfc6a6" stroke="#82705d" stroke-width="1.6"/>
+      <path d="M276 58l21 0v113l-21 19Z" fill="#bd9d7c" stroke="#82705d" stroke-width="1.4"/>
+      <path d="M50 67H276V174H50Z" fill="#f1dbc0"/>
+      <path d="M54 106H273M54 132H273M54 157H273" fill="none" stroke="#d8bea1" stroke-width="1"/>
+      <path d="M35 174H276l21-10v11l-21 19H35Z" fill="#c6a384" stroke="#82705d" stroke-width="1.4"/>
+      <path d="M62 176l-6 13m45-13-4 13m43-13-3 13m39-13 2 13m39-13 6 13m38-13 8 11" fill="none" stroke="#9b7f66" opacity=".6"/>
+      <path d="M23 62L147 10l22-2 140 54-12 12L161 28 35 75Z" fill="#788a78" stroke="#596b5c" stroke-width="1.8"/>
+      <path d="M46 58L159 17l132 46m-219-7 89-32 101 34m-159-4 58-21 67 22" fill="none" stroke="#a5ad8d" stroke-width="1.3" opacity=".7"/>
+      <path d="M37 74l10-4v106H37Zm231-7 10 5v105h-10Z" fill="#ae8f72" stroke="#82705d" stroke-width="1.25"/>
+      <path d="M68 116h60v5H68Z" fill="#b89a7b" stroke="#987c64"/>
+      <path d="M76 115V94h8v21m3 0V90h7v25m4 0V98h7v17" fill="#9caa89" stroke="#73876c" stroke-width="1.2"/>
+      <path d="M112 105h12l-2 11h-8Z" fill="#bd816b"/>
+      <path d="M118 105q-9-8-9-13 8 0 10 10 3-11 9-9-1 9-10 12Z" fill="#839775"/>
+      <rect x="228" y="77" width="34" height="28" rx="4" fill="#dbe1c8" stroke="#a2886e" stroke-width="1.5"/>
+      <path d="M245 78v26m-16-13h32" fill="none" stroke="#a2886e" stroke-width="1.3"/>
+      <path d="M113 181q22-12 46 0l-7 7h-32Z" fill="#c6947d" stroke="#8c6d5b" stroke-width="1.2"/>
+      <path d="M179 148h108v8H179Zm5 8h5v28h-5Zm91 0h5v28h-5Z" fill="#ad8d70" stroke="#806957" stroke-width="1.4"/>
+      <path d="M193 111h58q2 0 2 2v33h-62v-33q0-2 2-2Z" fill="#76857c" stroke="#5e695b" stroke-width="1.3"/>
+      <rect x="195" y="114" width="54" height="28" rx="1.5" fill="#455749"/>
+      <g id="workshop-code" fill="#e1e9cd" font-family="monospace" font-size="5.7">
+        <text x="199" y="122">fn grow() {</text>
+        <text x="199" y="130" fill="#e3bb94">  build();<animate attributeName="opacity" values=".2;1;1;.2" keyTimes="0;.27;.86;1" dur="4.8s" repeatCount="indefinite"/></text>
+        <text x="199" y="137">}</text>
+        <rect x="230" y="126" width="2.4" height="5.2"><animate attributeName="opacity" values="1;0;1" keyTimes="0;.5;1" calcMode="discrete" dur=".85s" repeatCount="indefinite"/></rect>
+      </g>
+      <path d="M191 146h62l8 4q0 3-5 3h-70q-4-1-3-3Z" fill="#cec6af" stroke="#827863" stroke-width="1.1"/>
+      <path d="M197 148h48" stroke="#9a927e" stroke-width="1"/>
+      <path d="M266 134h10v12q-5 4-10 0Z" fill="#adbd9a" stroke="#829076" stroke-width="1.1"/>
+      <path d="M276 135q7-1 6 5-1 4-6 3" fill="none" stroke="#829076" stroke-width="1.1"/>
+      <path d="M269 131q-4-5 1-8t1-8m4 15q4-5 0-8" fill="none" stroke="#f8f2e5" stroke-width="1.7" opacity=".5">
+        <animateTransform attributeName="transform" type="translate" values="0 2;0 -4;0 -9" dur="3.6s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0;.75;0" dur="3.6s" repeatCount="indefinite"/>
+      </path>
+      <g transform="translate(151 182) scale(.96)"><g stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="-4" cy="1" rx="35" ry="4.5" fill="#788a69" opacity=".27"/>
       <g transform="translate(-18 -8)"><g><path d="M-5-4 Q-7 3-3 7H5Q10 6 6 2L4-4Z" fill="#e3cbb1" stroke="#685548" stroke-width="1.5"/></g></g><g transform="translate(12 -8)"><g><path d="M-5-4 Q-7 3-3 7H5Q10 6 6 2L4-4Z" fill="#e3cbb1" stroke="#685548" stroke-width="1.5"/></g></g>
       <g>
@@ -58,6 +91,20 @@
 
       </g>
     </g></g>
+      <g id="typing-paw">
+        <path d="M164 161q4-6 13-8l9-4q6-1 6 3-1 3-6 4l-14 7q-5 2-8-2Z" fill="#f4e7d2" stroke="#685548" stroke-width="1.3"/>
+        <animateTransform attributeName="transform" type="translate" values="0 0;1.2 -2.6;0 0;1 -1.6;0 0" dur=".84s" repeatCount="indefinite"/>
+      </g>
+      <g transform="translate(49 196) scale(0.62)">
+      <path d="M0 0Q2-7 0-15M1-5q5-4 7-2M0-8q-6-4-7-2" fill="none" stroke="#788b68" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M0-15c-5 2-7-4-3-5-1-4 5-5 6-1 4 0 5 5 1 6Z" fill="#cb8d7b"/>
+      <circle cy="-17.4" r="1.5" fill="#f5ddaa"/>
+    </g><g transform="translate(309 184) scale(0.7)">
+      <path d="M0 0Q2-7 0-15M1-5q5-4 7-2M0-8q-6-4-7-2" fill="none" stroke="#788b68" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M0-15c-5 2-7-4-3-5-1-4 5-5 6-1 4 0 5 5 1 6Z" fill="#dfbe88"/>
+      <circle cy="-17.4" r="1.5" fill="#f5ddaa"/>
+    </g>
+    </g>
       </g>
       <rect x="53" y="81" width="874" height="198" rx="13" fill="none" stroke="#d8c9b6" stroke-dasharray="2 5"/>
       <g font-family="monospace" letter-spacing="2.1"><text x="77" y="119" font-size="12" fill="#4e5f49" text-anchor="start" font-weight="normal">A LITTLE CORNER OF THE INTERNET</text></g>
