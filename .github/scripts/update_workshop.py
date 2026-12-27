@@ -40,41 +40,76 @@ def paper(name, height, body, title, edge='middle'):
     save_svg(f'workshop/{name}.svg', '\n'.join(line.rstrip() for line in svg.splitlines()) + '\n')
 
 
-def rabbit(walking=False):
-    # A cream and chestnut lop with a terracotta neckerchief and a garden satchel.
+def rabbit(motion=None, duration=1, eased=True):
+    # The head, ears, feet and tail move independently around local pivots.
+    motion = motion or {}
+
+    def move(part, transform='translate', attribute='transform'):
+        frames = motion.get(part)
+        return timed_animation(attribute, frames, duration, transform, eased) if frames else ''
+
     paws = ''
-    for x, y, angles in ((-18, -8, (16, -18, 16)), (12, -8, (-18, 16, -18))):
-        step = ''
-        if walking:
-            values = ';'.join(f'{angle} 0 -4' for angle in angles)
-            step = f'<animateTransform attributeName="transform" type="rotate" values="{values}" keyTimes="0;.5;1" keySplines=".35 0 .65 1;.35 0 .65 1" calcMode="spline" dur=".68s" repeatCount="indefinite"/>'
-        paws += f'<g transform="translate({x} {y})"><g><path d="M-5-4 Q-7 3-3 7H5Q10 6 6 2L4-4Z" fill="#e3cbb1" stroke="#685548" stroke-width="1.5"/>{step}</g></g>'
-    bounce = '<animateTransform attributeName="transform" type="translate" values="0 0;0 -1.2;0 0" keyTimes="0;.5;1" keySplines=".35 0 .65 1;.35 0 .65 1" calcMode="spline" dur=".34s" repeatCount="indefinite"/>' if walking else ''
-    ear_sway = '<animateTransform attributeName="transform" type="rotate" values="-3 5 -39;3 5 -39;-3 5 -39" keyTimes="0;.5;1" keySplines=".28 0 .72 1;.28 0 .72 1" calcMode="spline" dur=".68s" repeatCount="indefinite"/>' if walking else ''
+    for part, x in (('back_foot', -18), ('front_foot', 12)):
+        paws += f'''<g transform="translate({x} -8)"><g>
+          <path d="M-5-4Q-7 3-3 7H5Q10 6 6 2L4-4Z" fill="#e3cbb1" stroke="#685548" stroke-width="1.5"/>
+          {move(part)}
+        </g></g>'''
     return f'''<g stroke-linecap="round" stroke-linejoin="round">
       <ellipse cx="-4" cy="1" rx="35" ry="4.5" fill="#788a69" opacity=".27"/>
       {paws}
       <g>
-        <circle cx="-32" cy="-15" r="8" fill="#f8ecda" stroke="#685548" stroke-width="1.6"/>
+        {move('body')}
+        <g>
+          <circle cx="-32" cy="-15" r="8" fill="#f8ecda" stroke="#685548" stroke-width="1.6"/>
+          {move('tail', 'rotate')}
+        </g>
         <path d="M-31-15C-32-27-20-35-9-32C7-32 16-24 13-13C11-4-2-4-14-5C-24-5-31-9-31-15Z" fill="#f4e7d2" stroke="#685548" stroke-width="1.7"/>
         <path d="M-19-30Q-11-29-7-20L-11-8Q-24-8-24-16Z" fill="#9ca789" stroke="#685548" stroke-width="1.25"/>
         <path d="M-22-24Q-17-19-8-21" fill="none" stroke="#e1d6b8" stroke-width="1.15"/>
         <circle cx="-16" cy="-19" r="1.6" fill="#bc694e"/>
         <path d="M10-20Q3-14 4-7L15-12 23-10 19-19Z" fill="#bb7661" stroke="#685548" stroke-width="1.25"/>
-        <path d="M7-42C5-52 9-63 14-64C21-63 18-48 17-41Z" fill="#a7775b" stroke="#685548" stroke-width="1.6"/>
-        <path d="M12-45C11-53 13-59 15-59C17-56 16-49 15-45Z" fill="#dfa594"/>
-        <path d="M-1-32Q-3-43 8-47C22-51 32-40 32-31C36-25 31-20 22-20C11-18 2-23-1-32Z" fill="#f8ecda" stroke="#685548" stroke-width="1.7"/>
-        <path d="M7-44Q15-48 22-44L21-38Q15-36 8-38Z" fill="#ba8a6e"/>
         <g>
-          <path d="M6-46C-3-51-12-47-18-41C-22-36-19-31-14-32C-7-34-1-40 6-41Z" fill="#aa795e" stroke="#685548" stroke-width="1.6"/>
-          <path d="M-15-36Q-7-42 1-44" fill="none" stroke="#dca291" stroke-width="2.1"/>
-          {ear_sway}
+          {move('head', 'rotate')}
+          <g>
+            <path d="M7-42C5-52 9-63 14-64C21-63 18-48 17-41Z" fill="#a7775b" stroke="#685548" stroke-width="1.6"/>
+            <path d="M12-45C11-53 13-59 15-59C17-56 16-49 15-45Z" fill="#dfa594"/>
+            {move('upright_ear', 'rotate')}
+          </g>
+          <path d="M-1-32Q-3-43 8-47C22-51 32-40 32-31C36-25 31-20 22-20C11-18 2-23-1-32Z" fill="#f8ecda" stroke="#685548" stroke-width="1.7"/>
+          <path d="M7-44Q15-48 22-44L21-38Q15-36 8-38Z" fill="#ba8a6e"/>
+          <g>
+            <path d="M6-46C-3-51-12-47-18-41C-22-36-19-31-14-32C-7-34-1-40 6-41Z" fill="#aa795e" stroke="#685548" stroke-width="1.6"/>
+            <path d="M-15-36Q-7-42 1-44" fill="none" stroke="#dca291" stroke-width="2.1"/>
+            {move('lop_ear', 'rotate')}
+          </g>
+          <ellipse cx="23" cy="-36" rx="1.85" ry="2.25" fill="#57483c"><animate attributeName="ry" values="2.25;2.25;.3;2.25;2.25" keyTimes="0;.64;.652;.667;1" dur="5.6s" repeatCount="indefinite"/></ellipse>
+          <ellipse cx="23" cy="-28" rx="4.2" ry="2.35" fill="#dda591" opacity=".75"/>
+          <path d="M31-29q3-1 2 1l-2 1" fill="#8c6055">{move('nose')}</path>
         </g>
-        <ellipse cx="23" cy="-36" rx="1.85" ry="2.25" fill="#57483c"><animate attributeName="ry" values="2.25;2.25;.25;2.25;2.25" keyTimes="0;.48;.5;.52;1" dur="5s" repeatCount="indefinite"/></ellipse>
-        <ellipse cx="23" cy="-28" rx="4.2" ry="2.35" fill="#dda591" opacity=".75"/>
-        <path d="M31-29q3-1 2 1l-2 1" fill="#8c6055"/>
-        {bounce}
+        <g opacity="0">
+          <path d="M13-13q7-6 14-4l7 3q3 2 0 4l-12 3q-8 2-9-6Z" fill="#f8ecda" stroke="#685548" stroke-width="1.4"/>
+          {move('reach')}
+          {move('reach_opacity', None, 'opacity')}
+        </g>
       </g>
+    </g>'''
+
+
+def rabbit_front():
+    # A three-quarter turn briefly shows the chest, nose and both paws.
+    return '''<g stroke="#685548" stroke-width="1.5" stroke-linejoin="round">
+      <ellipse cx="0" cy="1" rx="24" ry="4" fill="#788a69" opacity=".27" stroke="none"/>
+      <ellipse cx="-10" cy="-4" rx="7" ry="5" fill="#e3cbb1"/>
+      <ellipse cx="10" cy="-4" rx="7" ry="5" fill="#e3cbb1"/>
+      <path d="M-18-10Q-25-28 0-32Q25-28 18-10Q14-4 0-4Q-14-4-18-10Z" fill="#f4e7d2"/>
+      <path d="M-15-19Q0-12 15-19L10-10 1-14-4-8Z" fill="#bb7661"/>
+      <path d="M-6-41Q-14-63-7-64Q0-63 2-42Z" fill="#a7775b"/>
+      <path d="M3-44Q16-55 21-47Q24-40 14-41Z" fill="#aa795e"/>
+      <path d="M-21-29Q-22-47 0-48Q22-47 22-29Q20-20 0-20Q-20-20-21-29Z" fill="#f8ecda"/>
+      <path d="M-9-45Q0-49 9-45L6-39H-6Z" fill="#ba8a6e" stroke="none"/>
+      <circle cx="-8" cy="-34" r="1.8" fill="#57483c" stroke="none"/><circle cx="8" cy="-34" r="1.8" fill="#57483c" stroke="none"/>
+      <ellipse cx="-11" cy="-27" rx="3.3" ry="1.8" fill="#dda591" stroke="none"/><ellipse cx="11" cy="-27" rx="3.3" ry="1.8" fill="#dda591" stroke="none"/>
+      <path d="M-2.5-28Q0-30 2.5-28L0-25Z" fill="#8c6055" stroke="none"/>
     </g>'''
 
 
@@ -186,16 +221,30 @@ def coding_station():
       <path d="M-4-7h8v7q-4 3-8 0Z" fill="#a1ac88" stroke="#726e55"/><ellipse cy="-7.2" rx="4" ry="1.7" fill="#e3c79c" stroke="#726e55"/>
       <path d="M4-6q6-2 5 2-1 3-5 2" fill="none" stroke="#726e55"/>
       <path d="M0-11q-4-4 0-8" fill="none" stroke="#ffefda" opacity=".5">
-        <animateTransform attributeName="transform" type="translate" values="0 2;0 -4;0 -8" dur="3.2s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="translate" values="0 2;1 -4;-.4 -8" keyTimes="0;.54;1" keySplines=".25 .15 .7 1;.25 0 .7 1" calcMode="spline" dur="3.2s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values="0;.75;0" dur="3.2s" repeatCount="indefinite"/>
       </path>
     </g>'''
     bunny_x, bunny_y = isometric(61, 124, 2)
-    body += f'<g transform="translate({bunny_x:.1f} {bunny_y:.1f}) scale(.76)">{rabbit()}</g>'
-    body += '''<g id="typing-paw">
-      <path d="M-45 76q6-8 17-7 5-2 6 1-1 4-8 5l-8 5q-5 2-7-4Z" fill="#f4e7d2" stroke="#685548" stroke-width="1.2"/>
-      <animateTransform attributeName="transform" type="translate" values="0 0;.7 -1.8;0 0;1 -1.35;0 0" keyTimes="0;.22;.45;.69;1" keySplines=".33 0 .67 1;.33 0 .67 1;.33 0 .67 1;.33 0 .67 1" calcMode="spline" dur="1.04s" repeatCount="indefinite"/>
-    </g>'''
+    typing_cycle = 7.8
+    focus = {
+        'body': [(0, '0 0'), (1.9, '.5 -.7'), (3.2, '-.4 0'), (4.5, '.5 -.8'), (7.8, '0 0')],
+        'head': [(0, '-2 7 -23'), (1.3, '2 7 -23'), (2.45, '-6 7 -23'), (2.94, '-5 7 -23'), (3.6, '2 7 -23'), (5.1, '1 7 -23'), (6.6, '-4 7 -23'), (7.8, '-2 7 -23')],
+        'upright_ear': [(0, '0 10 -44'), (2.62, '5 10 -44'), (3.16, '-3 10 -44'), (4.2, '0 10 -44'), (6.71, '4 10 -44'), (7.8, '0 10 -44')],
+        'lop_ear': [(0, '0 5 -43'), (2.73, '-4 5 -43'), (3.25, '3 5 -43'), (4.3, '0 5 -43'), (6.77, '-3 5 -43'), (7.8, '0 5 -43')],
+    }
+    body += f'<g transform="translate({bunny_x:.1f} {bunny_y:.1f}) scale(.76)">{rabbit(focus, typing_cycle)}</g>'
+    # Alternating reaches and brief pauses keep the hands near the keys.
+    strokes = ((.35, .77, 1.26, 1.82, 3.38, 3.87, 4.54, 5.16, 6.71),
+               (.54, 1.03, 1.48, 2.07, 3.62, 4.16, 4.81, 5.39, 6.96))
+    for index, keys in enumerate(strokes):
+        taps = [(0, '0 0'), (typing_cycle, '0 0')]
+        for key in keys:
+            taps.extend(((key-.12, '0 0'), (key-.04, '.65 -1.55'), (key+.065, '1 .32'), (key+.15, '0 0')))
+        body += f'''<g transform="translate({index*3.4} {index*2.3})"><g id="typing-paw-{index}">
+          <path d="M-44 76q6-7 16-7 4-1 5 1-1 4-7 5l-8 4q-4 2-6-3Z" fill="#f4e7d2" stroke="#685548" stroke-width="1.2"/>
+          {timed_animation('transform', taps, typing_cycle, 'translate')}
+        </g></g>'''
     body += iso_block(-5, 108, 16, 13, 1, 11, ('#bb9b78', '#9d8263', '#8c7059'))
     plant_x, plant_y = isometric(4, 115, 11)
     body += flower(plant_x, plant_y, '#d7a28a', .77)
@@ -288,21 +337,28 @@ class GardenVisit:
     start: float = 0
     hold: float = 0
     travel: float = 0
+    distance: float = 0
 
 
 def frame_times(frames, duration):
     return ';'.join(f'{time / duration:.6f}' for time, _ in frames)
 
 
-def timed_animation(attribute, frames, duration, transform=None):
+def timed_animation(attribute, frames, duration, transform=None, eased=True):
     frames = sorted(dict(frames).items())
+    # A constant stretch only needs its first and last keys.
+    frames = [frame for index, frame in enumerate(frames)
+              if index in (0, len(frames)-1) or frames[index-1][1] != frame[1] or frames[index+1][1] != frame[1]]
     values = ';'.join(str(value) for _, value in frames)
-    splines = ';'.join(['.28 0 .72 1'] * (len(frames) - 1))
     element = 'animateTransform' if transform else 'animate'
-    extra = f' type="{transform}"' if transform else ''
-    return (f'<{element} attributeName="{attribute}"{extra} values="{values}"'
-            f' keyTimes="{frame_times(frames, duration)}" keySplines="{splines}"'
-            f' calcMode="spline" dur="{duration:.3f}s" repeatCount="indefinite"/>')
+    axis = f' type="{transform}"' if transform else ''
+    interpolation = ' calcMode="linear"'
+    if eased:
+        splines = ';'.join(['.28 0 .72 1'] * (len(frames) - 1))
+        interpolation = f' calcMode="spline" keySplines="{splines}"'
+    return (f'<{element} attributeName="{attribute}"{axis} values="{values}"'
+            f' keyTimes="{frame_times(frames, duration)}"{interpolation}'
+            f' dur="{duration:.3f}s" repeatCount="indefinite"/>')
 
 
 def route_leg(start, end, direction):
@@ -354,7 +410,8 @@ def make_tour(carrots):
     waypoints = [(0, 0)]
     for visit, (_, length) in zip(visits, legs):
         visit.start = elapsed
-        visit.travel = max(.77, length / 63 + .32)
+        visit.distance = length
+        visit.travel = max(.87, length / 59 + .4)
         elapsed += visit.hold
         waypoints.append((elapsed, traveled / total_path))
         traveled += length
@@ -365,50 +422,106 @@ def make_tour(carrots):
     return visits, path, waypoints, elapsed
 
 
+def smoothstep(value):
+    value = min(1, max(0, value))
+    return value * value * (3 - 2 * value)
+
+
+def gesture(keys, time):
+    for (start, low), (end, high) in zip(keys, keys[1:]):
+        if time <= end:
+            return low + (high - low) * smoothstep((time - start) / (end - start))
+    return keys[-1][1]
+
+
+def footfall(phase, strength):
+    phase %= 1
+    if phase < .62:
+        x = 6.8 * math.cos(math.pi * phase / .62)
+        y = 0
+    else:
+        swing = (phase - .62) / .38
+        x = -6.8 * math.cos(math.pi * swing)
+        y = -4.8 * math.sin(math.pi * swing)**1.35
+    return f'{x*strength:.2f} {y*strength:.2f}'
+
+
+def garden_motion(visits, duration):
+    parts = ('back_foot', 'front_foot', 'body', 'head', 'upright_ear', 'lop_ear',
+             'tail', 'nose', 'reach', 'reach_opacity')
+    motion = {part: [] for part in parts}
+    side, profile_opacity, front_opacity = [], [], []
+    samples = max(2, math.ceil(duration * 24))
+    index = 0
+    for frame in range(samples + 1):
+        time = duration * frame / samples
+        while index + 1 < len(visits) and time >= visits[index+1].start:
+            index += 1
+        visit = visits[index]
+        next_visit = visits[(index+1) % len(visits)]
+        local = time - visit.start
+        departure = visit.hold
+        travel = min(1, max(0, (local-departure) / visit.travel))
+        phase = visit.distance * smoothstep(travel) / 23
+        strength = math.sin(math.pi * travel)**.72
+        bounce = abs(math.sin(math.tau * phase))
+        sway = math.sin(math.tau * phase)
+        breath = .48 * (1 - math.cos(math.tau * time * round(duration/3.1) / duration)) / 2
+        head = -1.9 * strength * sway
+        yaw = float(visit.facing if local < departure else next_visit.facing)
+        if visit.facing != next_visit.facing and departure-.23 < local < departure+.23:
+            turn = smoothstep((local-departure+.23) / .46)
+            yaw = visit.facing * math.cos(math.pi * turn)
+        profile = smoothstep(abs(yaw) / .75)
+        reach = 0
+        reach_opacity = 0
+        nose = 0
+        if local < departure:
+            if visit.action == 'sniff':
+                head = gesture(((0,0),(.26,3),(.5,11),(.69,8),(.91,13),(1.14,8),(1.32,11),(1.67,5),(departure,0)), local)
+                nose = gesture(((0,0),(.41,0),(.53,1.3),(.66,0),(.81,1.25),(.95,0),(1.18,1.1),(1.38,0)), local)
+            else:
+                head = gesture(((0,0),(.29,6),(.56,17),(.77,10),(1.02,19),(1.21,12),(1.44,9),(departure,0)), local)
+                reach = gesture(((0,0),(.32,0),(.62,5.7),(.78,1.2),(1.07,6.3),(1.26,1.4),(1.53,0)), local)
+                reach_opacity = gesture(((0,0),(.32,0),(.48,1),(1.31,1),(1.6,0)), local)
+        body_x = max(0, head) * .075
+        body_y = -breath - strength * (.35 + 1.15 * bounce) + max(0, head) * .037
+        sample = {
+            'back_foot': footfall(phase, strength),
+            'front_foot': footfall(phase+.5, strength),
+            'body': f'{body_x:.2f} {body_y:.2f}',
+            'head': f'{head:.2f} 7 -23',
+            'upright_ear': f'{2.8*strength*sway-head*.22:.2f} 10 -44',
+            'lop_ear': f'{-3.4*strength*sway-head*.31:.2f} 5 -43',
+            'tail': f'{3.7*strength*sway:.2f} -28 -16',
+            'nose': f'{nose:.2f} {-nose*.24:.2f}',
+            'reach': f'{reach:.2f} {reach*.73:.2f}',
+            'reach_opacity': f'{reach_opacity:.3f}',
+        }
+        for part, value in sample.items():
+            motion[part].append((time, value))
+        side.append((time, f'{yaw:.4f} 1'))
+        profile_opacity.append((time, f'{profile:.3f}'))
+        front_opacity.append((time, f'{1-profile:.3f}'))
+    return motion, side, profile_opacity, front_opacity
+
+
 def calendar_rabbit(visits, path, waypoints, duration):
-    walk = [(0, 0)]
-    tilt = [(0, '0 9 0')]
-    dig = [(0, 0)]
-    facing = [(0, f'{visits[0].facing} 1')]
-    for index, visit in enumerate(visits):
-        stop = visit.start
-        departure = stop + visit.hold
-        arrival = departure + visit.travel
-        walk.extend(((departure - .14, 0), (departure + .16, 1), (arrival - .18, 1), (arrival, 0)))
-        next_facing = visits[(index+1) % len(visits)].facing
-        if visit.facing != next_facing:
-            facing.extend(((departure - .17, f'{visit.facing} 1'),
-                           (departure + .02, '.07 1'),
-                           (departure + .19, f'{next_facing} 1')))
-        if visit.action == 'sniff':
-            tilt.extend(((stop+.22, '0 9 0'), (stop+.57, '11 9 0'), (stop+.84, '5 9 0'),
-                         (stop+1.11, '10 9 0'), (stop+1.48, '6 9 0'), (departure-.25, '0 9 0')))
-        else:
-            tilt.extend(((stop+.21, '0 9 0'), (stop+.48, '19 9 0'), (stop+.86, '12 9 0'),
-                         (stop+1.15, '23 9 0'), (stop+1.47, '13 9 0'), (departure-.22, '0 9 0')))
-            dig.extend(((stop+.34, 0), (stop+.52, 1), (stop+1.33, 1), (stop+1.58, 0)))
-    walk.append((duration, 0))
-    tilt.append((duration, '0 9 0'))
-    dig.append((duration, 0))
-    facing.append((duration, f'{visits[0].facing} 1'))
-    idle = [(time, 1-value) for time, value in walk]
+    motion, side, profile, front = garden_motion(visits, duration)
     points = ';'.join(f'{point:.6f}' for _, point in waypoints)
-    ease = ';'.join(['0 0 1 1;.24 0 .76 1'] * len(visits))
+    # These control points match smoothstep, which also drives the paws.
+    ease = ';'.join(['0 0 1 1;.333333 0 .666667 1'] * len(visits))
     return f'''<g id="calendar-rabbit" aria-hidden="true">
       <animateMotion path="{path}" keyPoints="{points}" keyTimes="{frame_times(waypoints, duration)}" keySplines="{ease}" calcMode="spline" dur="{duration:.3f}s" repeatCount="indefinite"/>
       <g transform="scale(.64)">
         <g>
-          {timed_animation('transform', facing, duration, 'scale')}
-          <g>
-            {timed_animation('transform', tilt, duration, 'rotate')}
-            <g opacity="0">{rabbit(walking=True)}{timed_animation('opacity', walk, duration)}</g>
-            <g>{rabbit()}{timed_animation('opacity', idle, duration)}</g>
-            <g opacity="0">
-              <path d="M16-15q9-7 20-4l7 3q3 2-1 4l-12 3q-11 3-14-6Z" fill="#f8ecda" stroke="#685548" stroke-width="1.4"/>
-              <animateTransform attributeName="transform" type="translate" values="0 0;3 3;5 0;0 0" keyTimes="0;.31;.62;1" keySplines=".28 0 .72 1;.28 0 .72 1;.28 0 .72 1" calcMode="spline" dur=".46s" repeatCount="indefinite"/>
-              {timed_animation('opacity', dig, duration)}
-            </g>
-          </g>
+          {timed_animation('transform', side, duration, 'scale', eased=False)}
+          {timed_animation('opacity', profile, duration, eased=False)}
+          {rabbit(motion, duration, eased=False)}
+        </g>
+        <g opacity="0">
+          {timed_animation('opacity', front, duration, eased=False)}
+          {rabbit_front()}
         </g>
       </g>
     </g>'''
@@ -420,12 +533,14 @@ def carrot_icon(carrot, visits, duration, highest):
     dig_reactions = [(0, '0 0'), (duration, '0 0')]
     scent = [(0, 0), (duration, 0)]
     soil = [(0, 0), (duration, 0)]
+    dust_motion = [(0, '0 0'), (duration, '0 0')]
     for visit in visits:
         time = visit.start
         if visit.action == 'dig':
             dig_reactions.extend(((time+.44, '0 0'), (time+.65, '-1.1 -1.3'), (time+.87, '1 -2.6'),
                                   (time+1.07, '-.5 -1'), (time+1.39, '0 0')))
             soil.extend(((time+.42, 0), (time+.65, .85), (time+.91, .42), (time+1.28, 0)))
+            dust_motion.extend(((time+.42, '0 0'), (time+.68, '1 -3'), (time+.97, '2 -5'), (time+1.28, '3 -4')))
         else:
             scent.extend(((time+.32, 0), (time+.55, .87), (time+.83, .25),
                           (time+1.07, .7), (time+1.38, 0)))
@@ -447,6 +562,7 @@ def carrot_icon(carrot, visits, duration, highest):
         body += f'''<g fill="#af8d6e" opacity="0">
           <circle cx="-7" cy="1" r="1.4"/><circle cx="7" cy="-1" r="1.3"/><circle cx="-3" cy="-6" r="1"/>
           {timed_animation('opacity', soil, duration)}
+          {timed_animation('transform', dust_motion, duration, 'translate')}
         </g>'''
     return body + '</g>'
 
