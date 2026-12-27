@@ -7,42 +7,39 @@ on:
     paths:
       - '.github/workflows/profile-stats.yml'
       - '.github/scripts/update_profile.py'
-      - 'assets/spotify-spectrum.svg'
+      - '.github/scripts/update_workshop.py'
+      - 'README.md'
 permissions:
   contents: write
 concurrency:
-  group: profile-cards
+  group: profile-cards-${{ github.ref_name }}
   cancel-in-progress: false
 jobs:
   update:
+    if: github.ref_type == 'branch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event.repository.default_branch }}
-      - name: Generate cards
+          ref: ${{ github.ref_name }}
+      - name: Generate workshop cards
         id: generate
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}
-          FEATURED_REPOS: ${{ vars.FEATURED_REPOS }}
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
-          INCLUDE_PRIVATE_LANGUAGES: 'true'
-          LANGUAGE_TOKEN: ${{ secrets.LANGUAGE_TOKEN }}
+          FEATURED_REPOS: ${{ vars.FEATURED_REPOS }}
           SPOTIFY_WIDGET_USER: chulyfloo
-          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
-          SPOTIFY_CLIENT_SECRET: ${{ secrets.SPOTIFY_CLIENT_SECRET }}
-          SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
-        run: python3 .github/scripts/update_profile.py
+        run: python3 .github/scripts/update_workshop.py
       - name: Save successful updates
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add assets/github-*.svg assets/spotify.svg
+          git add assets/workshop/*.svg
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m 'Update profile cards'
-          git pull --rebase
-          git push
+          git commit -m 'Update workshop cards'
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
       - name: Report partial update failures
         if: steps.generate.outcome == 'failure'
         run: exit 1

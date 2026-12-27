@@ -1,42 +1,20 @@
-<!-- CHULY | Professional Cyberpunk | chuly958 -->
-<p align="center">
-  <img src="./assets/header.png" width="100%" alt="CHULY — Build. Learn. Repeat." />
-</p>
-<p align="center">
-  <a href="https://github.com/chuly958"><img src="./assets/link-github.png" height="32" alt="GitHub" /></a>&nbsp;
-  <a href="https://github.com/chuly958?tab=repositories"><img src="./assets/link-repositories.png" height="32" alt="Repositories" /></a>
-</p>
-
-Hi! I'm **Chuly**, a student and developer from Bolivia. Passionate about backend development, software engineering and open-source technologies.
-
-<details>
-<summary><b>More about me</b></summary>
-
-- Creating bugs since 2020.
-- Currently learning Go, Python and exploring Rust.
-- My goal is to contribute to open-source projects and master backend development.
-
-</details>
-
-<img src="./assets/section-01.png" width="100%" alt="01 / GitHub Stats" />
-
-<!-- Animated dashboard updated by GitHub Actions. -->
-<a href="https://github.com/chuly950?tab=repositories"><img src="./assets/github-dashboard.svg" width="100%" alt="GitHub statistics, contribution streak, featured projects, contribution history and language distribution" /></a>
-
-<img src="./assets/section-02.png" width="100%" alt="02 / Tech stack" />
+<!-- CHULY | The little workshop -->
+<img src="./assets/workshop/header.svg" width="100%" alt="Chuly, a student and developer from Bolivia. Build slowly. Grow steadily. An animated lop-eared rabbit coding in a garden workshop." />
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=java,python,go,rust,spring&amp;theme=dark" alt="Java, Python, Go, Rust, Spring" /><br />
-  <img src="https://skillicons.dev/icons?i=mysql,postgres,tailwind,linux&amp;theme=dark" alt="MySQL, PostgreSQL, Tailwind CSS, Linux" />
-  <img src="https://cdn.simpleicons.org/n8n/EA4B71" width="42" height="42" alt="n8n" />
+  <a href="#workshop">Workshop</a> ·
+  <a href="#toolbox">Toolbox</a> ·
+  <a href="#journal">Journal</a> ·
+  <a href="#radio">Radio</a>
 </p>
 
-<img src="./assets/section-03.png" width="100%" alt="03 / Activity" />
-
-<a href="https://github.com/chuly958"><img src="./assets/github-activity.svg" width="100%" alt="GitHub contribution calendar with an animated neon snake" /></a>
-
-<img src="./assets/section-04.png" width="100%" alt="04 / Radio" />
-
-<p align="center"><a href="https://open.spotify.com/user/chulyfloo"><img src="./assets/spotify.svg" width="100%" alt="Spotify playback snapshot and recently played tracks with album artwork" /></a></p>
-
-<img src="./assets/footer.png" width="100%" alt="End of transmission" />
+<div align="center">
+  <a name="workshop"></a>
+  <a href="https://github.com/chuly950?tab=repositories"><img src="./assets/workshop/workshop.svg" width="100%" alt="The workshop — about Chuly and selected public projects. Open the repository list." /></a>
+  <a name="toolbox"></a>
+  <img src="./assets/workshop/toolbox.svg" width="100%" alt="Toolbox — Python, Rust, Go, Java, JavaScript, PostgreSQL, Linux, Git and n8n." />
+  <a name="journal"></a>
+  <a href="https://github.com/chuly950"><img src="./assets/workshop/growth-journal.svg" width="100%" alt="Growth journal — actual GitHub contributions with a rabbit sniffing and digging around carrot-shaped contribution marks." /></a>
+  <a name="radio"></a>
+  <a href="https://open.spotify.com/user/chulyfloo"><img src="./assets/workshop/village-radio.svg" width="100%" alt="Village radio — recently played tracks. Open Spotify." /></a>
+</div>
