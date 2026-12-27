@@ -29,6 +29,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PROFILE_TOKEN: ${{ secrets.PROFILE_TOKEN }}
           FEATURED_REPOS: ${{ vars.FEATURED_REPOS }}
+          INCLUDE_PRIVATE_LANGUAGES: 'true'
+          LANGUAGE_TOKEN: ${{ secrets.LANGUAGE_TOKEN }}
           SPOTIFY_WIDGET_USER: chulyfloo
         run: python3 .github/scripts/update_workshop.py
       - name: Save successful updates

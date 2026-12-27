@@ -13,6 +13,7 @@
   <a href="https://github.com/chuly950?tab=repositories"><img src="./assets/workshop/workshop.svg" width="100%" alt="The workshop — about Chuly and selected public projects. Open the repository list." /></a>
   <a name="toolbox"></a>
   <img src="./assets/workshop/toolbox.svg" width="100%" alt="Toolbox — Python, Rust, Go, Java, JavaScript, PostgreSQL, Linux, Git and n8n." />
+  <img src="./assets/workshop/languages.svg" width="100%" alt="Animated language breakdown with percentages of source code across repositories." />
   <a name="journal"></a>
   <a href="https://github.com/chuly950"><img src="./assets/workshop/growth-journal.svg" width="100%" alt="Growth journal — actual GitHub contributions with a rabbit sniffing and digging around carrot-shaped contribution marks." /></a>
   <a name="radio"></a>

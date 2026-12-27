@@ -4,8 +4,9 @@ from dataclasses import dataclass
 import json
 import os
 from random import Random
+from xml.sax.saxutils import escape
 
-from update_profile import api, repository_summary, save_svg, short, spotify_widget_playback, txt
+from update_profile import api, profile_language_data, repository_summary, save_svg, short, spotify_widget_playback, txt
 
 WIDTH = 980
 PAPER = '#faf7ef'
@@ -318,6 +319,47 @@ def render_toolbox():
         body += words(x+width/2, 74, tool, 14, INK, 'middle')
         x += width + 8
     paper('toolbox', 104, body, 'Toolbox — Python, Rust, Go, Java, JavaScript, PostgreSQL, Linux, Git and n8n')
+
+
+def render_languages(entries, private, updated):
+    metadata = escape(json.dumps({'entries': entries, 'private': private, 'updated': updated.isoformat()}, ensure_ascii=False))
+    body = f'''<metadata id="language-data">{metadata}</metadata>
+      {heading(61, 38, 'Languages', 25)}
+      {words(62, 64, 'Share of source code by bytes.', 15)}
+      <rect x="60" y="83" width="861" height="196" rx="9" fill="#f4efe4" stroke="{LINE}"/>
+      <circle cx="205" cy="181" r="66" fill="none" stroke="#e4dccb" stroke-width="24"/>
+      <circle cx="205" cy="181" r="51" fill="#faf6ed" stroke="#e1d8c6"/>
+      {flower(205, 201, '#d3a285', 1.75)}
+      <path d="M320 101V261" fill="none" stroke="#e3d9c7"/>
+    '''
+    colors = ('#71865e', '#bc806b', '#b79455', '#8b9c89', '#a5988b')
+    offset = 0
+    first_row = 187 - (len(entries) - 1) * 16
+    for index, (name, percent) in enumerate(entries):
+        color = colors[index]
+        gap = min(.9, percent * .22) if len(entries) > 1 else 0
+        segment = percent - gap
+        start = offset + gap / 2
+        duration = 1.35 + index * .08
+        body += f'''<circle cx="205" cy="181" r="66" fill="none" stroke="{color}" stroke-width="24" pathLength="100"
+          stroke-dasharray="{segment:.5f} 100" stroke-dashoffset="{-start:.5f}" transform="rotate(-90 205 181)">
+          <animate attributeName="stroke-dasharray" from="0 100" to="{segment:.5f} 100" dur="{duration:.2f}s"
+            calcMode="spline" keyTimes="0;1" keySplines=".24 0 .63 1" fill="freeze"/>
+        </circle>'''
+        y = first_row + index * 32
+        label = 'Shell (Bash)' if name == 'Shell' else name
+        percentage = '<0.1%' if percent < .05 else f'{percent:.1f}%'
+        body += f'<circle cx="351" cy="{y-5}" r="5.5" fill="{color}"/>'
+        body += words(367, y, short(label, 32), 16, INK)
+        body += words(890, y, percentage, 16, INK, 'end', 'bold')
+        if index + 1 < len(entries):
+            body += f'<path d="M346 {y+11}H891" stroke="#e7dece"/>'
+        offset += percent
+    if not entries:
+        body += words(347, 187, 'No source code found.', 16)
+    scope = 'Public and private repositories' if private else 'Public repositories'
+    body += words(902, 303, f'{scope} · Updated {updated.isoformat()}', 12, MUTED, 'end')
+    paper('languages', 323, body, 'Source code language percentages')
 
 
 @dataclass(frozen=True)
@@ -635,7 +677,7 @@ def fetch_calendar(login, token):
     return response['data']['user']['contributionsCollection']['contributionCalendar']
 
 
-def fetch_projects(login, token):
+def update_repository_cards(login, token):
     base = f'https://api.github.com/users/{login}'
     profile = api(base, token)
     repos = []
@@ -644,8 +686,13 @@ def fetch_projects(login, token):
         repos.extend(results)
         if len(results) < 100:
             break
-    _, featured, _ = repository_summary(login, profile, repos)
-    return featured
+    _, featured, public_repos = repository_summary(login, profile, repos)
+    render_workshop(featured)
+    language_data = profile_language_data(
+        login, public_repos, token,
+        cache_assets=('workshop/languages.svg', 'github-dashboard.svg'),
+    )
+    render_languages(*language_data)
 
 
 def main():
@@ -654,7 +701,7 @@ def main():
     render_header()
     render_toolbox()
     jobs = (
-        ('Public projects', lambda: render_workshop(fetch_projects(login, token))),
+        ('Projects and languages', lambda: update_repository_cards(login, token)),
         ('Contribution garden', lambda: render_journal(fetch_calendar(login, os.environ.get('PROFILE_TOKEN') or token))),
         ('Village radio', lambda: render_radio(spotify_widget_playback(os.environ['SPOTIFY_WIDGET_USER']))),
     )

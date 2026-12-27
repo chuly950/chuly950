@@ -227,9 +227,9 @@ def language_breakdown(totals):
         ranked = selected
     return [(name, 100 * count / total) for name, count in ranked]
 
-def cached_private_languages():
+def cached_private_languages(asset='github-dashboard.svg'):
     try:
-        root = ElementTree.parse(ASSETS / 'github-dashboard.svg').getroot()
+        root = ElementTree.parse(ASSETS / asset).getroot()
         metadata = root.find('{http://www.w3.org/2000/svg}metadata[@id="language-data"]')
         if metadata is None:
             return None
@@ -245,7 +245,7 @@ def cached_private_languages():
     except (OSError, ElementTree.ParseError, ValueError, TypeError, KeyError):
         return None
 
-def profile_language_data(login, public_repos, token):
+def profile_language_data(login, public_repos, token, cache_assets=('github-dashboard.svg',)):
     if os.environ.get('INCLUDE_PRIVATE_LANGUAGES') == 'true':
         try:
             private_token = os.environ.get('LANGUAGE_TOKEN')
@@ -256,11 +256,12 @@ def profile_language_data(login, public_repos, token):
             totals.update(repository_language_totals(login, private_repos, private_token))
             return language_breakdown(totals), True, TODAY
         except Exception as error:
-            cached = cached_private_languages()
-            if cached is None:
-                raise
-            print('::warning::Private language stats: ' + type(error).__name__ + ' (keeping last aggregate percentages)')
-            return cached
+            for asset in cache_assets:
+                cached = cached_private_languages(asset)
+                if cached is not None:
+                    print('::warning::Private language stats: ' + type(error).__name__ + ' (keeping last aggregate percentages)')
+                    return cached
+            raise
     totals = repository_language_totals(login, public_repos, token)
     return language_breakdown(totals), False, TODAY
 
