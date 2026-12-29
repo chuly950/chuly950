@@ -2,7 +2,7 @@
       <title>Source code language percentages</title>
       <rect width="980" height="323" fill="#ece6da"/>
       <rect x="17" y="-16" width="946" height="355" rx="15" fill="#faf7ef" stroke="#d8ccba"/>
-      <metadata id="language-data">{"entries": [["Rust", 43.46644660439703], ["JavaScript", 22.45746553485447], ["CSS", 9.842706499712166], ["Python", 5.4182569604120845], ["Other", 18.81512440062425]], "private": true, "updated": "2026-12-28"}</metadata>
+      <metadata id="language-data">{"entries": [["Rust", 43.84238808942496], ["JavaScript", 22.105798262571657], ["CSS", 10.197909085370608], ["Python", 5.333411070619302], ["Other", 18.520493492013475]], "private": true, "updated": "2026-12-29"}</metadata>
       <g font-family="Georgia, serif"><text x="61" y="38" font-size="25" fill="#4e5f49" text-anchor="start" font-weight="bold">Languages</text></g>
       <text x="62" y="64" font-size="15" fill="#716858" text-anchor="start" font-weight="normal">Share of source code by bytes.</text>
       <rect x="60" y="83" width="861" height="196" rx="9" fill="#f4efe4" stroke="#d8ccba"/>
@@ -15,24 +15,24 @@
     </g>
       <path d="M320 101V261" fill="none" stroke="#e3d9c7"/>
     <circle cx="205" cy="181" r="66" fill="none" stroke="#71865e" stroke-width="24" pathLength="100"
-          stroke-dasharray="42.56645 100" stroke-dashoffset="-0.45000" transform="rotate(-90 205 181)">
-          <animate attributeName="stroke-dasharray" from="0 100" to="42.56645 100" dur="1.35s"
+          stroke-dasharray="42.94239 100" stroke-dashoffset="-0.45000" transform="rotate(-90 205 181)">
+          <animate attributeName="stroke-dasharray" from="0 100" to="42.94239 100" dur="1.35s"
             calcMode="spline" keyTimes="0;1" keySplines=".24 0 .63 1" fill="freeze"/>
-        </circle><circle cx="351" cy="118" r="5.5" fill="#71865e"/><text x="367" y="123" font-size="16" fill="#4e5f49" text-anchor="start" font-weight="normal">Rust</text><text x="890" y="123" font-size="16" fill="#4e5f49" text-anchor="end" font-weight="bold">43.5%</text><path d="M346 134H891" stroke="#e7dece"/><circle cx="205" cy="181" r="66" fill="none" stroke="#bc806b" stroke-width="24" pathLength="100"
-          stroke-dasharray="21.55747 100" stroke-dashoffset="-43.91645" transform="rotate(-90 205 181)">
-          <animate attributeName="stroke-dasharray" from="0 100" to="21.55747 100" dur="1.43s"
+        </circle><circle cx="351" cy="118" r="5.5" fill="#71865e"/><text x="367" y="123" font-size="16" fill="#4e5f49" text-anchor="start" font-weight="normal">Rust</text><text x="890" y="123" font-size="16" fill="#4e5f49" text-anchor="end" font-weight="bold">43.8%</text><path d="M346 134H891" stroke="#e7dece"/><circle cx="205" cy="181" r="66" fill="none" stroke="#bc806b" stroke-width="24" pathLength="100"
+          stroke-dasharray="21.20580 100" stroke-dashoffset="-44.29239" transform="rotate(-90 205 181)">
+          <animate attributeName="stroke-dasharray" from="0 100" to="21.20580 100" dur="1.43s"
             calcMode="spline" keyTimes="0;1" keySplines=".24 0 .63 1" fill="freeze"/>
-        </circle><circle cx="351" cy="150" r="5.5" fill="#bc806b"/><text x="367" y="155" font-size="16" fill="#4e5f49" text-anchor="start" font-weight="normal">JavaScript</text><text x="890" y="155" font-size="16" fill="#4e5f49" text-anchor="end" font-weight="bold">22.5%</text><path d="M346 166H891" stroke="#e7dece"/><circle cx="205" cy="181" r="66" fill="none" stroke="#b79455" stroke-width="24" pathLength="100"
-          stroke-dasharray="8.94271 100" stroke-dashoffset="-66.37391" transform="rotate(-90 205 181)">
-          <animate attributeName="stroke-dasharray" from="0 100" to="8.94271 100" dur="1.51s"
+        </circle><circle cx="351" cy="150" r="5.5" fill="#bc806b"/><text x="367" y="155" font-size="16" fill="#4e5f49" text-anchor="start" font-weight="normal">JavaScript</text><text x="890" y="155" font-size="16" fill="#4e5f49" text-anchor="end" font-weight="bold">22.1%</text><path d="M346 166H891" stroke="#e7dece"/><circle cx="205" cy="181" r="66" fill="none" stroke="#b79455" stroke-width="24" pathLength="100"
+          stroke-dasharray="9.29791 100" stroke-dashoffset="-66.39819" transform="rotate(-90 205 181)">
+          <animate attributeName="stroke-dasharray" from="0 100" to="9.29791 100" dur="1.51s"
             calcMode="spline" keyTimes="0;1" keySplines=".24 0 .63 1" fill="freeze"/>
-        </circle><circle cx="351" cy="182" r="5.5" fill="#b79455"/><text x="367" y="187" font-size="16" fill="#4e5f49" text-anchor="start" font-weight="normal">CSS</text><text x="890" y="187" font-size="16" fill="#4e5f49" text-anchor="end" font-weight="bold">9.8%</text><path d="M346 198H891" stroke="#e7dece"/><circle cx="205" cy="181" r="66" fill="none" stroke="#8b9c89" stroke-width="24" pathLength="100"
-          stroke-dasharray="4.51826 100" stroke-dashoffset="-76.21662" transform="rotate(-90 205 181)">
-          <animate attributeName="stroke-dasharray" from="0 100" to="4.51826 100" dur="1.59s"
+        </circle><circle cx="351" cy="182" r="5.5" fill="#b79455"/><text x="367" y="187" font-size="16" fill="#4e5f49" text-anchor="start" font-weight="normal">CSS</text><text x="890" y="187" font-size="16" fill="#4e5f49" text-anchor="end" font-weight="bold">10.2%</text><path d="M346 198H891" stroke="#e7dece"/><circle cx="205" cy="181" r="66" fill="none" stroke="#8b9c89" stroke-width="24" pathLength="100"
+          stroke-dasharray="4.43341 100" stroke-dashoffset="-76.59610" transform="rotate(-90 205 181)">
+          <animate attributeName="stroke-dasharray" from="0 100" to="4.43341 100" dur="1.59s"
             calcMode="spline" keyTimes="0;1" keySplines=".24 0 .63 1" fill="freeze"/>
-        </circle><circle cx="351" cy="214" r="5.5" fill="#8b9c89"/><text x="367" y="219" font-size="16" fill="#4e5f49" text-anchor="start" font-weight="normal">Python</text><text x="890" y="219" font-size="16" fill="#4e5f49" text-anchor="end" font-weight="bold">5.4%</text><path d="M346 230H891" stroke="#e7dece"/><circle cx="205" cy="181" r="66" fill="none" stroke="#a5988b" stroke-width="24" pathLength="100"
-          stroke-dasharray="17.91512 100" stroke-dashoffset="-81.63488" transform="rotate(-90 205 181)">
-          <animate attributeName="stroke-dasharray" from="0 100" to="17.91512 100" dur="1.67s"
+        </circle><circle cx="351" cy="214" r="5.5" fill="#8b9c89"/><text x="367" y="219" font-size="16" fill="#4e5f49" text-anchor="start" font-weight="normal">Python</text><text x="890" y="219" font-size="16" fill="#4e5f49" text-anchor="end" font-weight="bold">5.3%</text><path d="M346 230H891" stroke="#e7dece"/><circle cx="205" cy="181" r="66" fill="none" stroke="#a5988b" stroke-width="24" pathLength="100"
+          stroke-dasharray="17.62049 100" stroke-dashoffset="-81.92951" transform="rotate(-90 205 181)">
+          <animate attributeName="stroke-dasharray" from="0 100" to="17.62049 100" dur="1.67s"
             calcMode="spline" keyTimes="0;1" keySplines=".24 0 .63 1" fill="freeze"/>
-        </circle><circle cx="351" cy="246" r="5.5" fill="#a5988b"/><text x="367" y="251" font-size="16" fill="#4e5f49" text-anchor="start" font-weight="normal">Other</text><text x="890" y="251" font-size="16" fill="#4e5f49" text-anchor="end" font-weight="bold">18.8%</text><text x="902" y="303" font-size="12" fill="#716858" text-anchor="end" font-weight="normal">Public and private repositories · Updated 2026-12-28</text>
+        </circle><circle cx="351" cy="246" r="5.5" fill="#a5988b"/><text x="367" y="251" font-size="16" fill="#4e5f49" text-anchor="start" font-weight="normal">Other</text><text x="890" y="251" font-size="16" fill="#4e5f49" text-anchor="end" font-weight="bold">18.5%</text><text x="902" y="303" font-size="12" fill="#716858" text-anchor="end" font-weight="normal">Public and private repositories · Updated 2026-12-29</text>
     </svg>
