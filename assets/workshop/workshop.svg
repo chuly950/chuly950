@@ -13,11 +13,11 @@
       <text x="919" y="204" font-size="13" fill="#4e5f49" text-anchor="end" font-weight="normal">Repositories ↗</text>
     <rect x="60" y="222" width="426" height="67" rx="8" fill="#f5f1e7" stroke="#d8ccba"/>
           <circle cx="77" cy="242" r="5" fill="#8f9f7b"/>
-          <text x="90" y="248" font-size="17" fill="#4e5f49" text-anchor="start" font-weight="bold">Practica_individual</text>
+          <text x="90" y="248" font-size="17" fill="#4e5f49" text-anchor="start" font-weight="bold">mejora_camara</text>
           <text x="76" y="273" font-size="14" fill="#716858" text-anchor="start" font-weight="normal">Public repository</text>
         <rect x="495" y="222" width="426" height="67" rx="8" fill="#f5f1e7" stroke="#d8ccba"/>
           <circle cx="512" cy="242" r="5" fill="#8f9f7b"/>
-          <text x="525" y="248" font-size="17" fill="#4e5f49" text-anchor="start" font-weight="bold">calc_uwu</text>
+          <text x="525" y="248" font-size="17" fill="#4e5f49" text-anchor="start" font-weight="bold">Practica_individual</text>
           <text x="511" y="273" font-size="14" fill="#716858" text-anchor="start" font-weight="normal">Public repository</text>
 
     </svg>
